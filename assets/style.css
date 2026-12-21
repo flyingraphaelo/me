@@ -36,7 +36,7 @@ a:hover { color: var(--gold-2); }
 .lang button:focus-visible { outline: 2px solid var(--gold); }
 
 /* Titelbild: Earthrise */
-.cover { position: relative; display: block; height: min(80vh, 760px); min-height: 420px; margin-top: -68px; cursor: grab; touch-action: pan-y; text-decoration: none; color: var(--muted); }
+.cover { position: relative; display: block; height: min(72vh, 700px); min-height: 420px; margin-top: -68px; cursor: grab; touch-action: pan-y; text-decoration: none; color: var(--muted); }
 .cover:active { cursor: grabbing; }
 .cover canvas { display: block; position: absolute; inset: 0; }
 .cover__cap { position: absolute; z-index: 2; right: var(--gutter); top: calc(68px + 1.25rem); font-size: .8rem; pointer-events: none; }
@@ -45,8 +45,8 @@ a:hover { color: var(--gold-2); }
 .cover::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(rgb(3 15 34 / 0), rgb(3 15 34 / .75) 50%, var(--bg) 92%); pointer-events: none; }
 
 /* Name, Porträt, Funktionen */
-.id { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: end; margin-top: -140px; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
-.id__portrait { display: block; width: clamp(210px, 23vw, 310px); aspect-ratio: 1; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 10px var(--bg), 0 0 0 11px var(--line); }
+.id { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: end; margin-top: -190px; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+.id__portrait { display: block; width: clamp(240px, 26vw, 350px); aspect-ratio: 1; margin-bottom: -1.5rem; }
 .kicker { color: var(--gold); font-size: .95rem; font-weight: 500; margin: 0 0 1rem; }
 .id__name { font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -.035em; margin: 0; }
 .id__lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 1.25rem 0 0; }
@@ -142,7 +142,7 @@ a.talk__title:hover { text-decoration: underline; text-decoration-color: var(--g
   .cover { height: 56vh; }
   .cover__cap { left: var(--gutter); right: auto; max-width: 22rem; }
   .id { grid-template-columns: minmax(0, 1fr); margin-top: -110px; gap: 1.75rem; }
-  .id__portrait { width: 180px; }
+  .id__portrait { width: 240px; margin-bottom: -1rem; }
   .talk, .cv__item { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .talk__meta { flex-direction: row; gap: 1rem; }
   .contact a { flex-direction: column; gap: .3rem; }

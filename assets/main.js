@@ -18,7 +18,7 @@
     "astra.short": "Forschung zum Weltraum als strategischem, politischem und technologischem Feld.", "with": "Mit", "unibonn": "Universität Bonn",
     "wiki.sub": "Eine interaktive Enzyklopädie des Weltraums",
     "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
-    "f.stories": "Geschichten", "f.chapters": "Kapitel", "f.lang": "Sprachen",
+    "f.easy": "Einfach erklärt", "f.easy.s": "ein Modus für Kinder und Einsteiger", "f.range": "Von der Kosmologie bis zum Weltraumrecht", "f.range.s": "Philosophie, Astronomie, Politik, Recht, Wirtschaft", "f.lang": "Sprachen",
     "about.h": "Profil",
     "about.p1": "In Fragen der Raumfahrtpolitik verbinde ich den Blick des Ingenieurs mit dem der politischen Philosophie. Zunächst habe ich Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig studiert, danach Politikwissenschaft und Philosophie an der Universität Freiburg.",
     "about.p2": "Zwischen den Studien lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",

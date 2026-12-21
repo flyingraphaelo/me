@@ -111,6 +111,8 @@ a.talk__title:hover { text-decoration: underline; text-decoration-color: var(--g
 .stage__text { color: var(--muted); margin: 0; max-width: 44ch; }
 .stage__facts { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
 .stage__facts b { color: var(--fg); font-weight: 600; font-size: 1.25rem; display: block; line-height: 1.2; }
+.stage__facts--list { display: grid; gap: .55rem; }
+.stage__facts--list b { font-size: 1.02rem; }
 .btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 0; }
 .btn { display: inline-flex; align-items: center; font-weight: 600; font-size: .92rem; padding: .7rem 1.1rem; border-radius: 99px; text-decoration: none; }
 .btn--gold { background: var(--gold); color: var(--bg); }

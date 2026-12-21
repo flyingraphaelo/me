@@ -1,6 +1,6 @@
 /* Background of the ASTRA Bonn project card: the ASTRA Bonn logo as on the loader of astra-bonn.space, in a slow loop.
-   The star travels round the orbit of the logo's two arcs and draws them; they fade behind it. Where the star crosses
-   the letters it fades out and comes back after them. Pictures: astra-loader-*.png (400 x 280 units); the orbit ellipse
+   The star travels round the orbit of the logo's two arcs and draws them; they fade behind it. The star shows only
+   where the arcs are, and fades out in their gaps. Pictures: astra-loader-*.png (400 x 280 units); the orbit ellipse
    is the one the loader fits to the arcs. AstraOrbit.mount(canvas) */
 window.AstraOrbit = (function () {
   const CX = 176.4, CY = 144.3, A = 168.1, B = 113.7, PHI = 155.1 * Math.PI / 180, co = Math.cos(PHI), si = Math.sin(PHI);
@@ -10,16 +10,16 @@ window.AstraOrbit = (function () {
   function mount(cv) {
     const box = cv.parentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     Promise.all(["assets/astra-loader-logo-noarcs.png", "assets/astra-loader-arcs.png", "assets/astra-loader-star-sm.png"].map(load)).then(([word, arcs, star]) => {
-      // where the letters are: the wordmark's alpha in logo units, to hide the star over them
-      const wc = document.createElement("canvas"); wc.width = 400; wc.height = 280; const wg = wc.getContext("2d"); wg.drawImage(word, 0, 0);
-      const wa = wg.getImageData(0, 0, 400, 280).data;
-      const over = (p) => { for (let a = 0; a < 6.283; a += .785) for (const r of [0, 9, 18]) { const x = Math.round(p[0] + r * Math.cos(a)), y = Math.round(p[1] + r * Math.sin(a)); if (x >= 0 && y >= 0 && x < 400 && y < 280 && wa[(y * 400 + x) * 4 + 3] > 40) return true; } return false; };
+      // where the arcs are: the star shows only on them, so it fades out where the logo's arcs have their gaps
+      const ac = document.createElement("canvas"); ac.width = 400; ac.height = 280; const ag = ac.getContext("2d"); ag.drawImage(arcs, 0, 0);
+      const aa = ag.getImageData(0, 0, 400, 280).data;
+      const onArc = (p) => { for (let a = 0; a < 6.283; a += .785) for (const r of [0, 4, 8]) { const x = Math.round(p[0] + r * Math.cos(a)), y = Math.round(p[1] + r * Math.sin(a)); if (x >= 0 && y >= 0 && x < 400 && y < 280 && aa[(y * 400 + x) * 4 + 3] > 40) return true; } return false; };
       const g = cv.getContext("2d"), mk = document.createElement("canvas"), m = mk.getContext("2d"), L = document.createElement("canvas"), l = L.getContext("2d");
       let P = [.75, .2], aim = null, vis = false, run = false, sa = 1, t0 = performance.now();
       function draw(t) {
         const W = cv.width, H = cv.height, k = Math.min(W * .33, H * .36) / 400, ox = W - 400 * k - W * .07, oy = H * .08;
         const th = 4.2 + t * .55, p = E(th), back = p[1] < CY;
-        sa += ((over(p) ? 0 : 1) - sa) * (still ? 1 : .12);
+        sa += ((onArc(p) ? 1 : 0) - sa) * (still ? 1 : .12);
         g.clearRect(0, 0, W, H);
         const gr = g.createRadialGradient(P[0] * W, P[1] * H, 0, P[0] * W, P[1] * H, W * .6);
         gr.addColorStop(0, "rgba(40,80,150,.32)"); gr.addColorStop(1, "rgba(3,15,34,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H);

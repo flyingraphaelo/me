@@ -20,8 +20,8 @@
     "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
     "f.stories": "Geschichten", "f.chapters": "Kapitel", "f.lang": "Sprachen",
     "about.h": "Profil",
-    "about.p1": "Mein Weg zum Weltraum begann mit dem Fliegen: Ursprünglich wollte ich Pilot werden, und ein Fliegerherz schlägt bis heute in mir. Nach dem Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig merkte ich, dass sich der Weltraum aus mehr als einer Perspektive betrachten lässt. Das führte mich zur Politikwissenschaft und Philosophie nach Freiburg.",
-    "about.p2": "Dazwischen lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
+    "about.p1": "In Fragen der Raumfahrtpolitik verbinde ich den Blick des Ingenieurs mit dem der politischen Philosophie. Zunächst habe ich Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig studiert, danach Politikwissenschaft und Philosophie an der Universität Freiburg.",
+    "about.p2": "Zwischen den Studien lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
     "edu.h": "Ausbildung",
     "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",
     "edu.3": "<strong>Austauschsemester</strong>, Nagoya University, 2024/25",
@@ -136,7 +136,7 @@
   apply();
 
   // the name: starts large at the top left of the cover and glides into the bar over the first part of the scroll
-  const mark = document.querySelector(".mark"), bar = document.querySelector(".top__bar");
+  const mark = document.querySelector(".mark"), bar = document.querySelector(".top__bar"), top = document.querySelector(".top");
   if (mark && bar) {
     document.documentElement.classList.add("js");
     let geo = null;
@@ -150,7 +150,7 @@
       if (!geo) measure();
       let p = Math.min(1, Math.max(0, scrollY / geo.span)); p = p * p * (3 - 2 * p);
       const x = geo.startX + (geo.endX - geo.startX) * p, y = geo.startY + (geo.endY - geo.startY) * p, k = 1 + (geo.s - 1) * p;
-      mark.style.setProperty("--nx", x.toFixed(1) + "px"); mark.style.setProperty("--ny", y.toFixed(1) + "px"); mark.style.setProperty("--ns", k.toFixed(4));
+      top.style.setProperty("--tb", p.toFixed(3)); mark.style.setProperty("--nx", x.toFixed(1) + "px"); mark.style.setProperty("--ny", y.toFixed(1) + "px"); mark.style.setProperty("--ns", k.toFixed(4));
     };
     let ticking = false;
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; place(); }); } }, { passive: true });

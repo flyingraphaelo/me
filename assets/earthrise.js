@@ -2,7 +2,8 @@
    schematic map earth-map.jpg from Natural Earth, a soft day/night line and golden city lights from NASA's night-lights map
    earth-lights.jpg) rises over the Moon's horizon (NASA LRO albedo moon-tex.jpg, with craters drawn in the shader, lit by a
    low Sun). All maps are public domain.
-   The Earth rises once when the cover comes into view; drag turns it, a click without dragging follows the link around the canvas.
+   The Earth rises once when the cover comes into view; dragging the Earth turns it, a click on the Earth (and only there) follows
+   the link around the canvas. The caption (.cover__cap) is drawn as SVG text that follows the curve of the Moon's horizon.
    Earthrise.mount(element, {ex, ey, er, hy, ex_narrow, ey_narrow, er_narrow, hy_narrow}) — positions in screen units:
    ex, ey centre of the Earth (-1..1), er its radius as a share of the screen height, hy the height of the horizon in the middle. */
 window.Earthrise = (function () {
@@ -112,15 +113,61 @@ window.Earthrise = (function () {
       place = { x: o("ex", .4) * th * camera.aspect * DE, y: ey * th * DE, y0: (hy - er * 2 - .2) * th * DE, r: er * 2 * th * DE };
       tilt.scale.setScalar(place.r);
       setEarth();
+      horizon();
     }
     function setEarth() { const e = 1 - Math.pow(1 - rise, 3); tilt.position.set(place.x, place.y0 + (place.y - place.y0) * e, -DE); const k = 1 + 1.3 * place.r / DE; air.position.copy(tilt.position).multiplyScalar(k); air.scale.setScalar(place.r * k); }
-    new ResizeObserver(layout).observe(el); layout();
 
+    // where the Earth is on the screen, to make only the Earth clickable and draggable
+    const onEarth = (e) => {
+      const b = el.getBoundingClientRect(), v = tilt.position.clone().project(camera), th = Math.tan(FOV / 2 * Math.PI / 180);
+      const cx = (v.x + 1) / 2 * b.width, cy = (1 - v.y) / 2 * b.height, r = place.r / DE / th * b.height / 2 * 1.08;
+      return Math.hypot(e.clientX - b.left - cx, e.clientY - b.top - cy) < r;
+    };
     let drag = null, moved = false, vel = .0008;
-    el.addEventListener("pointerdown", (e) => { drag = { x: e.clientX }; moved = false; });
-    addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) moved = true; earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX; });
+    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; moved = false; });
+    addEventListener("pointermove", (e) => {
+      if (!drag) { if (e.pointerType === "mouse") el.style.cursor = onEarth(e) ? "pointer" : "default"; return; }
+      const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { moved = true; el.style.cursor = "grabbing"; }
+      earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX;
+    });
     addEventListener("pointerup", () => { drag = null; });
-    el.addEventListener("click", (e) => { if (moved) e.preventDefault(); });
+    el.addEventListener("click", (e) => { if (moved || (e.detail && !onEarth(e))) e.preventDefault(); moved = false; });
+
+    // the caption on the Moon's horizon: the horizon circle (where lines from the camera touch the Moon) projected to the screen
+    const cap = el.querySelector(".cover__cap"), NS = "http://www.w3.org/2000/svg";
+    let svg = null, pathEl = null, textEl = null;
+    if (cap) {
+      svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "cover__curve"); svg.setAttribute("aria-hidden", "true");
+      pathEl = document.createElementNS(NS, "path"); pathEl.id = "cover-horizon"; pathEl.setAttribute("fill", "none");
+      textEl = document.createElementNS(NS, "text"); svg.append(pathEl, textEl); el.appendChild(svg);
+      const fill = () => {
+        const tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#cover-horizon"); tp.setAttribute("startOffset", "100%"); tp.setAttribute("text-anchor", "end");
+        cap.childNodes.forEach((n) => {
+          const t = document.createElementNS(NS, "tspan"); t.textContent = n.textContent;
+          if (n.nodeName === "B") t.setAttribute("class", "b"); else if (n.nodeName === "I") t.setAttribute("class", "i");
+          tp.appendChild(t);
+        });
+        textEl.replaceChildren(tp);
+      };
+      fill(); new MutationObserver(fill).observe(cap, { subtree: true, childList: true, characterData: true });
+    }
+    function horizon() {
+      if (!svg) return;
+      const w = el.clientWidth, h = el.clientHeight, gut = w < 720 ? 16 : Math.max(16, (w - 1240) / 2 + 48), d = R + ALT, up = moon.position.clone().multiplyScalar(-1 / d);
+      const hc = up.clone().multiplyScalar(-d + R * R / d), rh = R * Math.sqrt(1 - R * R / (d * d));
+      const e1 = new THREE.Vector3(1, 0, 0), e2 = new THREE.Vector3().crossVectors(up, e1).normalize();
+      const pts = [];
+      for (let a = 0; a < 6.283; a += .004) {
+        const p = hc.clone().addScaledVector(e1, rh * Math.cos(a)).addScaledVector(e2, rh * Math.sin(a));
+        if (p.z > -.5) continue; // behind the camera
+        const v = p.project(camera), x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h - 9;
+        if (x > 0 && x < w - gut && y > 0 && y < h) pts.push([x, y]);
+      }
+      pts.sort((a, b) => a[0] - b[0]);
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      pathEl.setAttribute("d", pts.length ? "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") : "");
+    }
+    new ResizeObserver(layout).observe(el); layout();
     earth.rotation.y = opts.lon ?? -2.2;
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

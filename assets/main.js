@@ -135,8 +135,34 @@
   document.getElementById("year").textContent = new Date().getFullYear();
   apply();
 
+  // the name: starts large at the top right of the cover and glides into the bar over the first part of the scroll
+  const mark = document.querySelector(".mark"), bar = document.querySelector(".top__bar");
+  if (mark && bar) {
+    document.documentElement.classList.add("js");
+    let geo = null;
+    const measure = () => {
+      const b = bar.getBoundingClientRect(), cs = getComputedStyle(bar), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
+      const w = mark.offsetWidth, h = mark.offsetHeight, small = 15.2;
+      const fs = parseFloat(getComputedStyle(mark.firstElementChild).fontSize);
+      const narrow = innerWidth < 720;
+      geo = { endX: pl, endY: (b.height - small * 1.1) / 2, startX: b.width - pr - w, startY: b.height + (narrow ? 18 : 34), s: small / fs, span: narrow ? 160 : 260 };
+      if (narrow) geo.startX = Math.max(pl, b.width - pr - w);
+    };
+    const place = () => {
+      if (!geo) measure();
+      let p = Math.min(1, Math.max(0, scrollY / geo.span)); p = p * p * (3 - 2 * p);
+      const x = geo.startX + (geo.endX - geo.startX) * p, y = geo.startY + (geo.endY - geo.startY) * p, k = 1 + (geo.s - 1) * p;
+      mark.style.setProperty("--nx", x.toFixed(1) + "px"); mark.style.setProperty("--ny", y.toFixed(1) + "px"); mark.style.setProperty("--ns", k.toFixed(4));
+    };
+    let ticking = false;
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; place(); }); } }, { passive: true });
+    addEventListener("resize", () => { geo = null; place(); });
+    if (document.fonts) document.fonts.ready.then(() => { geo = null; place(); });
+    place();
+  }
+
   const cover = document.querySelector(".cover");
-  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });
+  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: -.02, ey: .36, er: .13, hy: -.02, ex_narrow: -.4, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });
   const por = document.querySelector(".id__portrait canvas");
   if (por && window.Dots && window.RH_DOTS) Dots.mount(por);
   const orb = document.querySelector(".stage__canvas");

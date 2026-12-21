@@ -3,75 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raphael – persönliche Website</title>
-  <meta name="description" content="Raphael: wer ich bin, was ich mache und wo man mich findet.">
+  <title>Raphael Hujeirat – Astropolitik, Space Security, Philosophie</title>
+  <meta name="description" content="Raphael Hujeirat aus Bonn: Raumfahrt als strategisches, politisches und technologisches Feld. Gründer von ASTRA Bonn.">
+  <meta property="og:title" content="Raphael Hujeirat">
+  <meta property="og:description" content="Raumfahrt als strategisches, politisches und technologisches Feld.">
+  <meta property="og:type" content="profile">
+  <meta name="theme-color" content="#0E1B2C">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <!-- TODO: Foto als assets/portrait.jpg ablegen und das <img> einkommentieren -->
-      <!-- <img class="portrait" src="assets/portrait.jpg" alt="Porträt von Raphael" width="140" height="140"> -->
-      <p class="eyebrow">Hallo, ich bin</p>
-      <h1>Raphael <span class="todo">[Nachname]</span></h1>
-      <p class="lead">
-        <span class="todo">[Ein Satz, wer du bist, z. B. „Astronomie-Begeisterter aus Bonn, Gründer von Astra Bonn.“]</span>
-      </p>
-      <nav class="nav" aria-label="Seitennavigation">
-        <a href="#ueber-mich">Über mich</a>
-        <a href="#projekte">Projekte</a>
-        <a href="#veroeffentlichungen">Veröffentlichungen</a>
-        <a href="#kontakt">Kontakt</a>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="top">
+    <div class="shell top__bar">
+      <a class="mark" href="#" aria-label="Zum Seitenanfang">RH</a>
+      <nav aria-label="Seitennavigation">
+        <ul class="menu">
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#projekte">Projekte</a></li>
+          <li><a href="#beitraege">Vorträge &amp; Texte</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="ueber-mich">
-      <h2>Über mich</h2>
-      <p class="todo">[Zwei bis drei kurze Absätze: Hintergrund, was du beruflich bzw. in deiner Freizeit machst, was dich antreibt.]</p>
-    </section>
+  <section class="hero" aria-labelledby="name">
+    <div class="shell hero__grid">
+      <div class="hero__text">
+        <h1 id="name" class="hero__name">Raphael<br>Hujeirat</h1>
+        <p class="hero__claim">
+          Ich beschäftige mich mit dem Weltraum als strategischem, politischem und technologischem Raum:
+          wer dort welche Macht hat, welche Regeln gelten und was das für die Sicherheit auf der Erde bedeutet.
+        </p>
+        <dl class="spec">
+          <div><dt>Fokus</dt><dd>Astropolitik und Space Security</dd></div>
+          <div><dt>Gerade</dt><dd>M.A. Strategy &amp; International Security und M.A. Philosophie, Universität Bonn</dd></div>
+          <div><dt>Gegründet</dt><dd><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a>, studentische Forschungsgruppe zu Weltraumpolitik</dd></div>
+        </dl>
+      </div>
 
-    <section id="projekte">
-      <h2>Projekte</h2>
-      <div class="cards">
-        <a class="card" href="https://astra-bonn.space" rel="noopener">
-          <h3>Astra Bonn</h3>
-          <p class="todo">[Kurzbeschreibung von Astra Bonn]</p>
-          <span class="url">astra-bonn.space ↗</span>
-        </a>
-        <div class="card card--soon">
-          <h3>Astro-Wiki <span class="badge">Bald online</span></h3>
-          <p class="todo">[Kurzbeschreibung von Astro-Wiki]</p>
-          <!-- Sobald die Seite live ist: <div> durch <a class="card" href="https://astro-wiki.com"> ersetzen -->
-          <span class="url">astro-wiki.com</span>
+      <figure class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 600 600" role="presentation">
+          <defs>
+            <radialGradient id="earth" cx="40%" cy="38%" r="70%">
+              <stop offset="0" stop-color="#2B4A73"/>
+              <stop offset="1" stop-color="#0E1B2C"/>
+            </radialGradient>
+            <path id="leo-path" d="M 300 300 m -150 0 a 150 52 0 1 0 300 0 a 150 52 0 1 0 -300 0"/>
+          </defs>
+          <g class="orbit__grid">
+            <circle cx="300" cy="300" r="290"/>
+            <circle cx="300" cy="300" r="210"/>
+            <line x1="300" y1="0" x2="300" y2="600"/>
+            <line x1="0" y1="300" x2="600" y2="300"/>
+          </g>
+          <circle cx="300" cy="300" r="86" fill="url(#earth)"/>
+          <g class="orbit__paths">
+            <ellipse class="draw d1" cx="300" cy="300" rx="150" ry="52" transform="rotate(-28 300 300)"/>
+            <ellipse class="draw d2" cx="300" cy="300" rx="196" ry="120" transform="rotate(14 300 300)"/>
+            <circle  class="draw d3" cx="300" cy="300" r="262"/>
+          </g>
+          <g class="orbit__labels">
+            <text x="402" y="196">LEO</text>
+            <text x="498" y="408">MEO</text>
+            <text x="512" y="96">GEO</text>
+          </g>
+          <g transform="rotate(-28 300 300)">
+            <circle class="sat" r="6">
+              <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#leo-path"/>
+              </animateMotion>
+            </circle>
+          </g>
+          <circle class="sat sat--geo" cx="300" cy="38" r="5"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <main id="inhalt">
+    <section id="profil" class="block">
+      <div class="shell split">
+        <h2 class="block__title">Profil</h2>
+        <div class="prose">
+          <p>
+            Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau
+            mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Irgendwann haben mich die Fragen
+            hinter den Maschinen mehr interessiert als die Maschinen selbst. Deshalb habe ich in Freiburg
+            Politikwissenschaft und Philosophie studiert.
+          </p>
+          <p>
+            Heute studiere ich in Bonn Philosophie und, am Center for Advanced Security, Strategic and
+            Integration Studies (CASSIS), Strategy &amp; International Security. Dort verbinde ich beides:
+            das technische Verständnis von Raumfahrt mit der Frage, wie Staaten, Unternehmen und
+            Gesellschaften mit dem Weltraum umgehen.
+          </p>
+          <p class="todo">[Optional: ein Satz zu dem, was dich privat antreibt, z. B. Fliegen, Lesen, Reisen.]</p>
+
+          <h3 class="sub">Werdegang</h3>
+          <ol class="path">
+            <li><strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig</li>
+            <li><strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg</li>
+            <li><strong>M.A. Philosophie</strong> und <strong>M.A. Strategy &amp; International Security</strong> (CASSIS), Universität Bonn</li>
+            <li><strong>Gründer und Vorsitzender</strong> von ASTRA Bonn</li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section id="veroeffentlichungen">
-      <h2>Veröffentlichungen</h2>
-      <ul id="publications" class="pubs">
-        <li class="muted">Veröffentlichungen werden geladen …</li>
-      </ul>
-      <noscript><p class="muted">Bitte JavaScript aktivieren, um die Liste zu sehen.</p></noscript>
+    <section id="projekte" class="block block--ink">
+      <div class="shell split">
+        <h2 class="block__title">Projekte</h2>
+        <div>
+          <article class="project">
+            <h3 class="project__name"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a></h3>
+            <p class="project__lead">
+              Eine studentische Forschungsgruppe an der Universität Bonn, die den Weltraum als strategisches,
+              politisches und technologisches Feld untersucht. Bei uns treffen sich Leute aus Strategie,
+              Politik, Recht, Wirtschaft, Philosophie und MINT.
+            </p>
+            <p>
+              Wir organisieren Vorträge, Workshops und eine Ringvorlesung, zum Beispiel zu Weltraumrecht,
+              Weltraumschrott, Erdbeobachtung und Menschenrechten oder Space Diplomacy.
+              ASTRA ist Jugendgruppe der Deutschen Gesellschaft für Luft- und Raumfahrt (DGLR),
+              arbeitet mit CASSIS zusammen und wird von der Otto Wolff Stiftung unterstützt.
+              Ich habe ASTRA gegründet und leite den Vorstand.
+            </p>
+            <p class="project__links">
+              <a href="https://astra-bonn.space" rel="noopener">astra-bonn.space</a>
+              <a href="https://astra-bonn.space/events/" rel="noopener">Aktuelle Veranstaltungen</a>
+              <a href="https://www.linkedin.com/company/astra-bonn" rel="noopener">ASTRA auf LinkedIn</a>
+            </p>
+          </article>
+
+          <article class="project project--soon">
+            <h3 class="project__name">Astro-Wiki <span class="status">in Vorbereitung</span></h3>
+            <p class="project__lead todo">[Ein bis zwei Sätze, was Astro-Wiki wird und für wen.]</p>
+            <p class="project__links"><span>astro-wiki.com</span></p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="kontakt">
-      <h2>Kontakt &amp; Profile</h2>
-      <ul class="links">
-        <!-- TODO: echte Adressen eintragen, nicht benötigte Zeilen löschen -->
-        <li><a href="mailto:kontakt@example.com">E-Mail <span class="todo">[Adresse]</span></a></li>
-        <li><a href="https://github.com/flyingraphaelo" rel="noopener">GitHub</a></li>
-        <li><a href="#" rel="noopener">LinkedIn <span class="todo">[Link]</span></a></li>
-        <li><a href="#" rel="noopener">Instagram / Mastodon / … <span class="todo">[Link]</span></a></li>
-      </ul>
+    <section id="beitraege" class="block">
+      <div class="shell split">
+        <h2 class="block__title">Vorträge &amp; Texte</h2>
+        <div>
+          <ol id="publications" class="pubs" reversed>
+            <li class="pubs__empty">Die Liste wird geladen.</li>
+          </ol>
+          <noscript><p>Die Liste braucht JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="block block--contact">
+      <div class="shell split">
+        <h2 class="block__title">Kontakt</h2>
+        <div>
+          <p class="contact__line">
+            Für Vorträge, Kooperationen oder einfach ein Gespräch über Raumfahrt und Politik:
+          </p>
+          <ul class="contact">
+            <li><a href="https://www.linkedin.com/in/rhujeirat/" rel="noopener"><span>LinkedIn</span><span class="contact__handle">/in/rhujeirat</span></a></li>
+            <li><a href="mailto:kontakt@example.com"><span>E-Mail</span><span class="contact__handle todo">[Adresse]</span></a></li>
+            <li><a href="https://github.com/flyingraphaelo" rel="noopener"><span>GitHub</span><span class="contact__handle">flyingraphaelo</span></a></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <p>© <span id="year">2026</span> Raphael · <a href="impressum.html">Impressum &amp; Datenschutz</a></p>
+  <footer class="foot">
+    <div class="shell foot__row">
+      <span>© <span id="year">2026</span> Raphael Hujeirat, Bonn</span>
+      <a href="impressum.html">Impressum und Datenschutz</a>
+    </div>
   </footer>
 
   <script src="assets/main.js" defer></script>

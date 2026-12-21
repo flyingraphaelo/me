@@ -1,17 +1,9 @@
 [
   {
-    "year": 2026,
-    "title": "[Titel der Veröffentlichung]",
-    "venue": "[Zeitschrift, Blog, Konferenz …]",
-    "type": "Artikel",
-    "url": "https://example.com",
-    "note": "Beispieleintrag, bitte ersetzen"
-  },
-  {
-    "year": 2025,
-    "title": "[Weiterer Titel]",
-    "venue": "[Ort der Veröffentlichung]",
+    "date": "2026-04-16",
     "type": "Vortrag",
-    "url": ""
+    "title": "Introduction to Astropolitics",
+    "venue": "CASSIS und ASTRA Bonn, Universität Bonn",
+    "url": "https://www.cassis.uni-bonn.de/en/events/upcoming-events/introduction-to-astropolitics"
   }
 ]

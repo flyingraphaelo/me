@@ -11,6 +11,7 @@ Statische Seite (reines HTML/CSS, ein bisschen JavaScript), ausgeliefert über G
 | `data/publications.json` | Liste der Veröffentlichungen, wird automatisch angezeigt (neueste zuerst) |
 | `assets/style.css` | Gestaltung |
 | `assets/main.js` | Lädt die Veröffentlichungen |
+| `assets/fonts/` | Schriften Archivo und Newsreader (lokal, kein Google-Fonts-Abruf) |
 
 Platzhalter sind in eckigen Klammern `[…]` geschrieben und auf der Seite orange markiert.
 
@@ -19,10 +20,10 @@ Platzhalter sind in eckigen Klammern `[…]` geschrieben und auf der Seite orang
 In `data/publications.json` einen Eintrag ergänzen:
 
 ```json
-{ "year": 2027, "title": "Titel", "venue": "Wo erschienen", "type": "Artikel", "url": "https://…" }
+{ "date": "2027-03-01", "type": "Artikel", "title": "Titel", "venue": "Wo erschienen", "url": "https://…" }
 ```
 
-`url` und `note` sind optional.
+`url` ist optional. `date` reicht auch als `2027-03`.
 
 ## Lokal ansehen
 

@@ -134,7 +134,7 @@
   apply();
 
   const cover = document.querySelector(".cover");
-  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .11, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .085, hy_narrow: -.05 });
+  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });
   const por = document.querySelector(".id__portrait");
   if (por && window.Dots && window.RH_DOTS) Dots.mount(por);
 })();

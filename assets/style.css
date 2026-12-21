@@ -27,7 +27,7 @@ a:hover { color: var(--gold-2); }
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff0d; }
 .top__bar { position: relative; display: flex; align-items: center; gap: 1.75rem; height: 68px; }
 .top__bar > nav { margin-left: auto; }
-/* the name: large at the top right of the cover, it glides into the bar while the page scrolls (main.js sets --nx, --ny, --ns) */
+/* the name: large at the top left of the cover, it glides into the bar while the page scrolls (main.js sets --nx, --ny, --ns) */
 .mark { position: absolute; left: 0; top: 0; z-index: 21; text-decoration: none; transform-origin: 0 0; transform: translate(var(--nx, 0px), var(--ny, 0px)) scale(var(--ns, 1)); will-change: transform; }
 .mark__name { margin: 0; white-space: nowrap; font-weight: 600; font-size: clamp(2.4rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -.035em; }
 html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size: .95rem; letter-spacing: 0; }
@@ -43,7 +43,7 @@ html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size:
 .cover { position: relative; display: block; height: min(72vh, 700px); min-height: 420px; margin-top: -68px; cursor: grab; touch-action: pan-y; text-decoration: none; color: var(--muted); }
 .cover:active { cursor: grabbing; }
 .cover canvas { display: block; position: absolute; inset: 0; }
-.cover__cap { position: absolute; z-index: 2; left: var(--gutter); top: calc(68px + 1.25rem); font-size: .8rem; pointer-events: none; }
+.cover__cap { position: absolute; z-index: 2; right: var(--gutter); top: calc(68px + 1.25rem); font-size: .8rem; pointer-events: none; }
 .cover__cap b { color: var(--fg); font-weight: 600; }
 .cover__cap i { font-style: normal; color: var(--gold); }
 .cover::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(rgb(3 15 34 / 0), rgb(3 15 34 / .75) 50%, var(--bg) 92%); pointer-events: none; }
@@ -162,7 +162,7 @@ a.btn--line:hover { border-color: var(--gold); }
   .btns .btn { flex: 0 0 auto; }
   .block__title { position: static; }
   .cover { height: 56vh; }
-  .cover__cap { left: auto; right: var(--gutter); top: calc(68px + 4.2rem); max-width: 13rem; text-align: right; }
+  .cover__cap { right: auto; left: var(--gutter); top: calc(68px + 4.2rem); max-width: 11rem; }
   .id { grid-template-columns: minmax(0, 1fr); margin-top: -110px; gap: 1.75rem; }
   .id__portrait { width: 240px; margin-bottom: -1rem; }
   .talk, .cv__item { grid-template-columns: minmax(0, 1fr); gap: .3rem; }

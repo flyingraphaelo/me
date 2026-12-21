@@ -16,7 +16,6 @@
     "astra.events": "Aktuelle Veranstaltungen", "soon": "bald online",
     "nav.projects": "Projekte", "r.astra.cap": "Gründer und Vorsitzender", "author": "Autor",
     "astra.short": "Forschung zum Weltraum als strategischem, politischem und technologischem Feld.", "with": "Mit", "unibonn": "Universität Bonn",
-    "f.lect": "Ringvorlesung", "f.lect.s": "jedes Semester", "f.ws.s": "Space Diplomacy, Wargaming", "f.dglr.s": "Jugendgruppe",
     "wiki.sub": "Eine interaktive Enzyklopädie des Weltraums",
     "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
     "f.stories": "Geschichten", "f.chapters": "Kapitel", "f.lang": "Sprachen",

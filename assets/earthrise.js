@@ -183,7 +183,7 @@ window.Earthrise = (function () {
         const dt = Math.min(.05, (now - last) / 1000);
         if (!still) {
           if (t0 === null && ready) t0 = now;
-          if (rise < 1 && t0 !== null) { rise = Math.min(1, (now - t0) / 1000 / (opts.riseTime ?? 7)); setEarth(); }
+          if (rise < 1 && t0 !== null) { rise = Math.min(1, (now - t0) / 1000 / (opts.riseTime ?? 3.5)); setEarth(); }
           if (!drag) { vel += (.0008 - vel) * .03; earth.rotation.y += vel; }
         }
         renderer.render(scene, camera);

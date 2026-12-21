@@ -32,10 +32,11 @@ window.Dots = (function () {
   function draw(cv, S, t, L) {
     const w = cv.width, R = w / 2 / PAD, g = cv.getContext("2d");
     g.clearRect(0, 0, w, w);
-    const b = Math.max(0, Math.min(1, (t - 1.2) / 1.8));
+    const ti = t * 2; // the fly-in runs at double speed
+    const b = Math.max(0, Math.min(1, (ti - 1.2) / 1.8));
     if (b > 0) { g.globalAlpha = b * b * (3 - 2 * b); g.drawImage(backing(S, w), 0, 0); }
     for (const p of S.D) {
-      let e = Math.max(0, Math.min(1, (t - p.dl) / 2)); e = 1 - Math.pow(1 - e, 3);
+      let e = Math.max(0, Math.min(1, (ti - p.dl) / 2)); e = 1 - Math.pow(1 - e, 3);
       if (e <= 0) continue;
       // the light: a wide soft spot, stronger on bright dots, so it reads as a raised surface
       const q = Math.exp(-((p.x - L[0]) ** 2 + (p.y - L[1]) ** 2) / .7), lit = p.l * (.8 + .29 * q) + q * 3.5 * (.3 + .7 * p.l / 15);
@@ -58,7 +59,7 @@ window.Dots = (function () {
       // with no pointer the light drifts slowly across the face
       if (!pointer && !still) aim = [-.15 + .45 * Math.sin(t * .23), -.45 + .15 * Math.cos(t * .31)];
       L[0] += (aim[0] - L[0]) * .07; L[1] += (aim[1] - L[1]) * .07;
-      if (t < 3.6 || Math.hypot(L[0] - drawn[0], L[1] - drawn[1]) > .008) { draw(cv, S, t, L); shadow(); drawn = [L[0], L[1]]; } // a slow light needs only a few redraws
+      if (t < 1.8 || Math.hypot(L[0] - drawn[0], L[1] - drawn[1]) > .008) { draw(cv, S, t, L); shadow(); drawn = [L[0], L[1]]; } // a slow light needs only a few redraws
       if (vis && !still) requestAnimationFrame(frame); else running = false;
     }
     const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };

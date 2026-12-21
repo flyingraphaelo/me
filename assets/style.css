@@ -43,17 +43,20 @@ html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size:
 .lang button:focus-visible { outline: 2px solid var(--gold); }
 
 /* Titelbild: Earthrise */
-.cover { position: relative; display: block; height: min(72vh, 700px); min-height: 420px; margin-top: -68px; cursor: default; touch-action: pan-y; text-decoration: none; color: var(--muted); }
+.cover { position: relative; display: block; height: min(72vh, 700px); min-height: 420px; margin-top: -68px; touch-action: pan-y; color: var(--muted); }
 .cover canvas { display: block; position: absolute; inset: 0; }
 .cover__cap { position: absolute; z-index: 2; right: var(--gutter); top: calc(68px + 1.25rem); font-size: .8rem; pointer-events: none; }
 /* earthrise.js draws the caption along the Moon's horizon and hides the plain one (kept for screen readers) */
 .cover__curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
 .cover__curve text { font: 400 13px/1 var(--sans); fill: var(--muted); }
 .cover__curve .b { fill: var(--fg); font-weight: 600; }
-.cover__curve .i { fill: var(--gold); }
+.cover__curve .a { pointer-events: auto; cursor: pointer; }
+.cover__curve .a tspan { fill: var(--gold); }
+.cover__curve .a:hover tspan { text-decoration: underline; }
+.cover__curve .a:focus-visible { outline: 2px solid var(--gold); }
 .cover:has(.cover__curve) .cover__cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cover__cap b { color: var(--fg); font-weight: 600; }
-.cover__cap i { font-style: normal; color: var(--gold); }
+.cover__cap a { color: var(--gold); }
 .cover::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(rgb(3 15 34 / 0), rgb(3 15 34 / .75) 50%, var(--bg) 92%); pointer-events: none; }
 
 /* Name, Porträt, Funktionen */

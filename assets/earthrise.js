@@ -2,8 +2,8 @@
    schematic map earth-map.jpg from Natural Earth, a soft day/night line and golden city lights from NASA's night-lights map
    earth-lights.jpg) rises over the Moon's horizon (NASA LRO albedo moon-tex.jpg, with craters drawn in the shader, lit by a
    low Sun). All maps are public domain.
-   The Earth rises once when the cover comes into view; dragging the Earth turns it, a click on the Earth (and only there) follows
-   the link around the canvas. The caption (.cover__cap) is drawn as SVG text that follows the curve of the Moon's horizon.
+   The Earth rises once when the cover comes into view; dragging the Earth turns it (it is not a link).
+   The caption (.cover__cap, its "Astro-Wiki" links to astro-wiki.com) is drawn as SVG text that follows the curve of the Moon's horizon.
    Earthrise.mount(element, {ex, ey, er, hy, ex_narrow, ey_narrow, er_narrow, hy_narrow}) — positions in screen units:
    ex, ey centre of the Earth (-1..1), er its radius as a share of the screen height, hy the height of the horizon in the middle. */
 window.Earthrise = (function () {
@@ -123,38 +123,38 @@ window.Earthrise = (function () {
       const cx = (v.x + 1) / 2 * b.width, cy = (1 - v.y) / 2 * b.height, r = place.r / DE / th * b.height / 2 * 1.08;
       return Math.hypot(e.clientX - b.left - cx, e.clientY - b.top - cy) < r;
     };
-    let drag = null, moved = false, vel = .0008;
-    // the cover is a link: stop the browser's own link drag, which would hold the Earth still until the mouse is released
-    el.draggable = false; el.addEventListener("dragstart", (e) => e.preventDefault());
-    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX, sx: e.clientX, sy: e.clientY }; moved = false; if (e.pointerType === "mouse") e.preventDefault(); });
+    let drag = null, vel = .0008;
+    // the Earth can only be turned (a small surprise for those who try); the link is in the caption
+    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; el.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); });
     addEventListener("pointermove", (e) => {
-      if (!drag) { if (e.pointerType === "mouse") el.style.cursor = onEarth(e) ? "pointer" : "default"; return; }
-      // a turn, not a click, once the pointer has moved a few pixels from where it was pressed (small steps add up)
-      const dx = e.clientX - drag.x; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) { moved = true; el.style.cursor = "grabbing"; }
-      earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX;
+      if (!drag) { if (e.pointerType === "mouse") el.style.cursor = onEarth(e) ? "grab" : ""; return; }
+      const dx = e.clientX - drag.x; earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX;
     });
-    addEventListener("pointerup", () => { drag = null; }); addEventListener("pointercancel", () => { drag = null; });
-    el.addEventListener("click", (e) => { if (moved || (e.detail && !onEarth(e))) e.preventDefault(); moved = false; });
+    const end = () => { if (drag) { drag = null; el.style.cursor = ""; } };
+    addEventListener("pointerup", end); addEventListener("pointercancel", end);
 
-    // the caption on the Moon's horizon: the horizon circle (where lines from the camera touch the Moon) projected to the screen
+    // the caption on the Moon's horizon: the horizon circle (where lines from the camera touch the Moon) projected to the screen.
+    // The SVG copy is the one people see and click; the plain caption stays for the language switch.
     const cap = el.querySelector(".cover__cap"), NS = "http://www.w3.org/2000/svg";
-    let svg = null, paths = [], texts = [];
+    let svg = null, pathEl = null, textEl = null;
     if (cap) {
-      svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "cover__curve"); svg.setAttribute("aria-hidden", "true");
-      for (let k = 0; k < 2; k++) { // line 0: "Earthrise from Astro-Wiki" above, line 1: the hint on the horizon
-        const pe = document.createElementNS(NS, "path"); pe.id = "cover-horizon" + k; pe.setAttribute("fill", "none");
-        const te = document.createElementNS(NS, "text"); svg.append(pe, te); paths.push(pe); texts.push(te);
-      }
-      el.appendChild(svg);
+      cap.setAttribute("aria-hidden", "true"); cap.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+      svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "cover__curve");
+      pathEl = document.createElementNS(NS, "path"); pathEl.id = "cover-horizon"; pathEl.setAttribute("fill", "none");
+      textEl = document.createElementNS(NS, "text"); svg.append(pathEl, textEl); el.appendChild(svg);
+      const copy = (from, to) => from.childNodes.forEach((n) => {
+        if (n.nodeType === 3) { if (n.textContent) { const t = document.createElementNS(NS, "tspan"); t.textContent = n.textContent; to.appendChild(t); } return; }
+        if (n.nodeName === "A") {
+          const a = document.createElementNS(NS, "a"); a.setAttribute("href", n.getAttribute("href")); a.setAttribute("rel", "noopener"); a.setAttribute("class", "a");
+          copy(n, a); to.appendChild(a); return;
+        }
+        const t = document.createElementNS(NS, "tspan"); if (n.nodeName === "B") t.setAttribute("class", "b");
+        if (n.querySelector && n.querySelector("a")) { copy(n, to); return; }
+        t.textContent = n.textContent; to.appendChild(t);
+      });
       const fill = () => {
-        const tps = [0, 1].map((k) => { const tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#cover-horizon" + k); tp.setAttribute("startOffset", "100%"); tp.setAttribute("text-anchor", "end"); return tp; });
-        cap.childNodes.forEach((n) => {
-          const txt = n.textContent.trim().replace(/\.$/, ""); if (!txt) return;
-          const t = document.createElementNS(NS, "tspan"); t.textContent = (n.nodeName === "B" ? "" : " ") + txt;
-          if (n.nodeName === "B") t.setAttribute("class", "b"); else if (n.nodeName === "I") { t.setAttribute("class", "i"); t.textContent = n.textContent.trim(); }
-          tps[n.nodeName === "I" ? 1 : 0].appendChild(t);
-        });
-        texts.forEach((te, k) => te.replaceChildren(tps[k]));
+        const tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#cover-horizon"); tp.setAttribute("startOffset", "100%"); tp.setAttribute("text-anchor", "end");
+        copy(cap, tp); textEl.replaceChildren(tp);
       };
       fill(); new MutationObserver(fill).observe(cap, { subtree: true, childList: true, characterData: true });
     }
@@ -172,7 +172,7 @@ window.Earthrise = (function () {
       }
       pts.sort((a, b) => a[0] - b[0]);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      paths.forEach((pe, k) => pe.setAttribute("d", pts.length ? "M" + pts.map((p) => p[0].toFixed(1) + " " + (p[1] - (1 - k) * 18).toFixed(1)).join("L") : ""));
+      pathEl.setAttribute("d", pts.length ? "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") : "");
     }
     new ResizeObserver(layout).observe(el); layout();
     earth.rotation.y = opts.lon ?? -2.2;

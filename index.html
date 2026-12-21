@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raphael – persönliche Website</title>
+  <meta name="description" content="Raphael: wer ich bin, was ich mache und wo man mich findet.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <!-- TODO: Foto als assets/portrait.jpg ablegen und das <img> einkommentieren -->
+      <!-- <img class="portrait" src="assets/portrait.jpg" alt="Porträt von Raphael" width="140" height="140"> -->
+      <p class="eyebrow">Hallo, ich bin</p>
+      <h1>Raphael <span class="todo">[Nachname]</span></h1>
+      <p class="lead">
+        <span class="todo">[Ein Satz, wer du bist, z. B. „Astronomie-Begeisterter aus Bonn, Gründer von Astra Bonn.“]</span>
+      </p>
+      <nav class="nav" aria-label="Seitennavigation">
+        <a href="#ueber-mich">Über mich</a>
+        <a href="#projekte">Projekte</a>
+        <a href="#veroeffentlichungen">Veröffentlichungen</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="ueber-mich">
+      <h2>Über mich</h2>
+      <p class="todo">[Zwei bis drei kurze Absätze: Hintergrund, was du beruflich bzw. in deiner Freizeit machst, was dich antreibt.]</p>
+    </section>
+
+    <section id="projekte">
+      <h2>Projekte</h2>
+      <div class="cards">
+        <a class="card" href="https://astra-bonn.space" rel="noopener">
+          <h3>Astra Bonn</h3>
+          <p class="todo">[Kurzbeschreibung von Astra Bonn]</p>
+          <span class="url">astra-bonn.space ↗</span>
+        </a>
+        <div class="card card--soon">
+          <h3>Astro-Wiki <span class="badge">Bald online</span></h3>
+          <p class="todo">[Kurzbeschreibung von Astro-Wiki]</p>
+          <!-- Sobald die Seite live ist: <div> durch <a class="card" href="https://astro-wiki.com"> ersetzen -->
+          <span class="url">astro-wiki.com</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="veroeffentlichungen">
+      <h2>Veröffentlichungen</h2>
+      <ul id="publications" class="pubs">
+        <li class="muted">Veröffentlichungen werden geladen …</li>
+      </ul>
+      <noscript><p class="muted">Bitte JavaScript aktivieren, um die Liste zu sehen.</p></noscript>
+    </section>
+
+    <section id="kontakt">
+      <h2>Kontakt &amp; Profile</h2>
+      <ul class="links">
+        <!-- TODO: echte Adressen eintragen, nicht benötigte Zeilen löschen -->
+        <li><a href="mailto:kontakt@example.com">E-Mail <span class="todo">[Adresse]</span></a></li>
+        <li><a href="https://github.com/flyingraphaelo" rel="noopener">GitHub</a></li>
+        <li><a href="#" rel="noopener">LinkedIn <span class="todo">[Link]</span></a></li>
+        <li><a href="#" rel="noopener">Instagram / Mastodon / … <span class="todo">[Link]</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© <span id="year">2026</span> Raphael · <a href="impressum.html">Impressum &amp; Datenschutz</a></p>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

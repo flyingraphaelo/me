@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-10-19",
+    "type": "talk",
+    "title": {
+      "en": "Space governance: our interdisciplinary approach at ASTRA Bonn",
+      "de": "Space Governance: unser interdisziplinärer Ansatz bei ASTRA Bonn"
+    },
+    "venue": {
+      "en": "Europaeum Technology Forum 2026, University of Helsinki",
+      "de": "Europaeum Technology Forum 2026, Universität Helsinki"
+    },
+    "url": "https://europaeum.org/event/the-europaeum-technology-forum-2026-space-governance-the-fragile-frontier/"
+  },
+  {
     "date": "2026-09",
     "type": "panel",
     "title": "Future-proof orbits and sustainability",
@@ -14,17 +27,25 @@
     "url": "https://www.cassis.uni-bonn.de/en/events/upcoming-events/introduction-to-astropolitics"
   },
   {
-    "date": "2026-01-27",
-    "type": "talk",
-    "title": "Astropolitics: strategic rivalry in space",
-    "venue": { "en": "with Yusrah Tooreea, [venue]", "de": "mit Yusrah Tooreea, [Ort]" },
-    "todo": true
+    "date": "2026",
+    "type": "moderation",
+    "title": {
+      "en": "Expert panel on astropolitics and space security strategy",
+      "de": "Fachpanel Astropolitik und Weltraumsicherheitsstrategie"
+    },
+    "venue": {
+      "en": "DGLR annual reception 2026",
+      "de": "DGLR-Jahresempfang 2026"
+    }
   },
   {
     "date": "2024-11-22",
     "type": "talk",
     "title": "Discussing Truth: Philosophy, Theology and Physics. Big Bang and Creatio ex Nihilo",
-    "venue": { "en": "[venue]", "de": "[Ort]" },
+    "venue": {
+      "en": "[venue]",
+      "de": "[Ort]"
+    },
     "todo": true
   }
 ]

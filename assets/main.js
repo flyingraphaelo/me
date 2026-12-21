@@ -34,10 +34,10 @@
     "contact.h": "Kontakt", "contact.p": "Für Vorträge, Kooperationen oder ein Gespräch über Raumfahrt und Politik:",
     "email": "E-Mail", "imprint": "Impressum und Datenschutz", "credit": "Erde bei Nacht und Mond: NASA, gemeinfrei",
     "empty": "Hier kommt bald mehr.", "error": "Die Liste konnte nicht geladen werden. Bitte die Seite neu laden.",
-    "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "today": "heute"
+    "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "today": "heute"
   };
   const EN = { "empty": "More soon.", "error": "The list could not be loaded. Please reload the page.",
-    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "today": "today" };
+    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "today": "today" };
   document.querySelectorAll("[data-t]").forEach((e) => { EN[e.dataset.t] ??= e.innerHTML; });
   document.querySelectorAll("[data-t-label]").forEach((e) => { EN[e.dataset.tLabel] ??= e.getAttribute("aria-label"); });
 
@@ -111,6 +111,7 @@
   function date(value, cls) {
     const node = el("time", cls);
     node.dateTime = value;
+    if (String(value).length === 4) { node.textContent = value; return node; }
     const d = new Date(String(value).length === 7 ? value + "-01" : value);
     node.textContent = isNaN(d) ? value : new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { month: "long", year: "numeric" }).format(d);
     return node;

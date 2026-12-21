@@ -22,7 +22,7 @@
     "approach.h": "Mein Ansatz",
     "approach.p1": "Was im Weltraum geschieht, betrifft immer mehr Teile unserer Gesellschaft. Ich bin überzeugt, dass wir es nur interdisziplinär verstehen können und dass erst ein ganzheitliches Verständnis gute Strategie ermöglicht.",
     "approach.p2": "Der Blick aus dem All verändert die Perspektive: Wir leben gemeinsam auf einem kleinen, fragilen blauen Planeten, dessen Grenzen nur auf Karten erscheinen. Der Weltraum ist das Erbe der gesamten Menschheit und gehört keinem Einzelnen. Das sollte unser Handeln leiten.",
-    "about.p1": "In Fragen der Raumfahrtpolitik verbinde ich den Blick des Ingenieurs mit dem der politischen Philosophie. Zunächst habe ich Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig studiert, danach Politikwissenschaft und Philosophie an der Universität Freiburg.",
+    "about.p1": "In Fragen der Raumfahrtpolitik verbinde ich technisches Verständnis, strategische Sicherheitsforschung und politische Philosophie. Zunächst habe ich Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig studiert, danach Politikwissenschaft und Philosophie an der Universität Freiburg.",
     "about.p2": "Zwischen den Studien lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite als studentischer Mitarbeiter an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
     "edu.h": "Ausbildung",
     "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",

@@ -135,19 +135,23 @@ window.Earthrise = (function () {
 
     // the caption on the Moon's horizon: the horizon circle (where lines from the camera touch the Moon) projected to the screen
     const cap = el.querySelector(".cover__cap"), NS = "http://www.w3.org/2000/svg";
-    let svg = null, pathEl = null, textEl = null;
+    let svg = null, paths = [], texts = [];
     if (cap) {
       svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "cover__curve"); svg.setAttribute("aria-hidden", "true");
-      pathEl = document.createElementNS(NS, "path"); pathEl.id = "cover-horizon"; pathEl.setAttribute("fill", "none");
-      textEl = document.createElementNS(NS, "text"); svg.append(pathEl, textEl); el.appendChild(svg);
+      for (let k = 0; k < 2; k++) { // line 0: "Earthrise from Astro-Wiki" above, line 1: the hint on the horizon
+        const pe = document.createElementNS(NS, "path"); pe.id = "cover-horizon" + k; pe.setAttribute("fill", "none");
+        const te = document.createElementNS(NS, "text"); svg.append(pe, te); paths.push(pe); texts.push(te);
+      }
+      el.appendChild(svg);
       const fill = () => {
-        const tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#cover-horizon"); tp.setAttribute("startOffset", "100%"); tp.setAttribute("text-anchor", "end");
+        const tps = [0, 1].map((k) => { const tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#cover-horizon" + k); tp.setAttribute("startOffset", "100%"); tp.setAttribute("text-anchor", "end"); return tp; });
         cap.childNodes.forEach((n) => {
-          const t = document.createElementNS(NS, "tspan"); t.textContent = n.textContent;
-          if (n.nodeName === "B") t.setAttribute("class", "b"); else if (n.nodeName === "I") t.setAttribute("class", "i");
-          tp.appendChild(t);
+          const txt = n.textContent.trim().replace(/\.$/, ""); if (!txt) return;
+          const t = document.createElementNS(NS, "tspan"); t.textContent = (n.nodeName === "B" ? "" : " ") + txt;
+          if (n.nodeName === "B") t.setAttribute("class", "b"); else if (n.nodeName === "I") { t.setAttribute("class", "i"); t.textContent = n.textContent.trim(); }
+          tps[n.nodeName === "I" ? 1 : 0].appendChild(t);
         });
-        textEl.replaceChildren(tp);
+        texts.forEach((te, k) => te.replaceChildren(tps[k]));
       };
       fill(); new MutationObserver(fill).observe(cap, { subtree: true, childList: true, characterData: true });
     }
@@ -165,7 +169,7 @@ window.Earthrise = (function () {
       }
       pts.sort((a, b) => a[0] - b[0]);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      pathEl.setAttribute("d", pts.length ? "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") : "");
+      paths.forEach((pe, k) => pe.setAttribute("d", pts.length ? "M" + pts.map((p) => p[0].toFixed(1) + " " + (p[1] - (1 - k) * 18).toFixed(1)).join("L") : ""));
     }
     new ResizeObserver(layout).observe(el); layout();
     earth.rotation.y = opts.lon ?? -2.2;

@@ -32,7 +32,7 @@
     "members.h": "Mitgliedschaften",
     "members.dglr": "Deutsche Gesellschaft für Luft- und Raumfahrt (DGLR)", "members.gkr": "Gesellschaft für Kultur und Raumfahrt",
     "contact.h": "Kontakt", "contact.p": "Für Vorträge, Kooperationen oder ein Gespräch über Raumfahrt und Politik:",
-    "email": "E-Mail", "imprint": "Impressum und Datenschutz", "credit": "Erde bei Nacht und Mond: NASA, gemeinfrei",
+    "email": "E-Mail", "imprint": "Impressum und Datenschutz", "credit": "Erde bei Nacht und Mond: NASA; Küsten: Natural Earth; beide gemeinfrei",
     "empty": "Hier kommt bald mehr.", "error": "Die Liste konnte nicht geladen werden. Bitte die Seite neu laden.",
     "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organisation", "today": "heute"
   };
@@ -134,7 +134,7 @@
   apply();
 
   const cover = document.querySelector(".cover");
-  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { x: .42, horizon: 1.25, y: -.05, dist: 10 });
+  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .11, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .085, hy_narrow: -.05 });
   const por = document.querySelector(".id__portrait");
   if (por && window.Dots && window.RH_DOTS) Dots.mount(por);
 })();

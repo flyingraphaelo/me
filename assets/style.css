@@ -36,13 +36,13 @@ a:hover { color: var(--gold-2); }
 .lang button:focus-visible { outline: 2px solid var(--gold); }
 
 /* Titelbild: Earthrise */
-.cover { position: relative; display: block; height: min(64vh, 640px); min-height: 380px; margin-top: -68px; cursor: grab; touch-action: pan-y; text-decoration: none; color: var(--muted); }
+.cover { position: relative; display: block; height: min(80vh, 760px); min-height: 420px; margin-top: -68px; cursor: grab; touch-action: pan-y; text-decoration: none; color: var(--muted); }
 .cover:active { cursor: grabbing; }
 .cover canvas { display: block; position: absolute; inset: 0; }
 .cover__cap { position: absolute; z-index: 2; right: var(--gutter); top: calc(68px + 1.25rem); font-size: .8rem; pointer-events: none; }
 .cover__cap b { color: var(--fg); font-weight: 600; }
 .cover__cap i { font-style: normal; color: var(--gold); }
-.cover::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(rgb(3 15 34 / 0), var(--bg)); pointer-events: none; }
+.cover::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(rgb(3 15 34 / 0), rgb(3 15 34 / .75) 50%, var(--bg) 92%); pointer-events: none; }
 
 /* Name, Porträt, Funktionen */
 .id { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: end; margin-top: -140px; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }

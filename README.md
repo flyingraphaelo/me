@@ -12,7 +12,7 @@ Static site (HTML, CSS, a little JavaScript), served via GitHub Pages. English b
 | `data/talks.json` | Talks and panels: `date`, `type` (talk, panel, workshop), `title`, `venue`, `url` |
 | `data/experience.json` | Experience: `from`, `to` (`null` = ongoing), `org` {en, de}, `role` {en, de} |
 | `assets/main.js` | Language switch (German texts live here), lists, starts Earthrise and the portrait |
-| `assets/earthrise.js` | 3D Earthrise scene with the Astro-Wiki look: Earth at night in gold, Moon in front (`earth-lights.jpg`, `moon-tex.jpg`, NASA, public domain) |
+| `assets/earthrise.js` | 3D Earthrise: the Earth rises over a lit lunar horizon. `earth-day.jpg` is our own day map from Natural Earth coastlines (made by a small script), `earth-lights.jpg` and `moon-tex.jpg` are NASA maps; all public domain |
 | `assets/dots.js`, `assets/portrait-dots.js` | Dot portrait in the Astro-Wiki style; `portrait-dots.js` holds the dot data made from the photo |
 | `assets/vendor/three.min.js` | three.js 0.149, self-hosted |
 | `assets/fonts/` | Inter, self-hosted (no Google Fonts) |

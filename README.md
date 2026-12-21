@@ -13,6 +13,7 @@ Static site (HTML, CSS, a little JavaScript), served via GitHub Pages. English b
 | `data/experience.json` | Experience: `from`, `to` (`null` = ongoing), `org` {en, de}, `role` {en, de} |
 | `assets/main.js` | Language switch (German texts live here), lists, starts Earthrise and the portrait |
 | `assets/earthrise.js` | Earthrise from the Astro-Wiki model: the Earth as in the library night view (`earth-map.jpg` from Natural Earth, `earth-lights.jpg` NASA) rises over the cratered Moon (`moon-tex.jpg`, NASA); all public domain |
+| `assets/astra-orbit.js`, `assets/astra-loader-*.png` | ASTRA Bonn logo animation in the project card (star orbits, arcs, hides over the letters); logo files from astra-bonn.space |
 | `assets/wiki-earth.jpg` | The Earth from the Astro-Wiki library, background of the Astro-Wiki project card |
 | `assets/dots.js`, `assets/portrait-dots.js` | Dot portrait in the Astro-Wiki style, flat; a soft light follows the pointer and the shadow falls away from it. The canvas is larger than the portrait so the dots fly in from all around. `portrait-dots.js` holds the dots made from the photo |
 | `assets/vendor/three.min.js` | three.js 0.149, self-hosted |

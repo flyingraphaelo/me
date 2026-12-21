@@ -90,15 +90,14 @@ a.talk__title:hover { text-decoration: underline; text-decoration-color: var(--g
 .stage { position: relative; min-height: 460px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; isolation: isolate; }
 .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(3 15 34 / .1), rgb(3 15 34 / .55) 45%, var(--bg) 88%); }
 .stage__pic { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.stage__astra { position: absolute; inset: 0; z-index: -2; background: radial-gradient(120% 80% at 80% 0%, #17305a 0%, transparent 60%), #06162e; }
-.stage__astra span { position: absolute; right: -1.5rem; top: .5rem; font-weight: 800; font-size: clamp(6rem, 14vw, 11rem); letter-spacing: -.05em; line-height: 1; color: transparent; -webkit-text-stroke: 1px #2a4170; }
+.stage__canvas { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
 .stage__kick { color: var(--gold); font-weight: 500; font-size: .92rem; margin: 0 0 .6rem; }
 .stage__name { font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.025em; line-height: 1.1; margin: 0 0 .7rem; }
 .stage__name a { text-decoration: none; }
-.stage__full { color: var(--fg); font-weight: 500; font-size: 1.05rem; margin: -.2rem 0 .35rem; }
-.stage__full b { color: var(--gold); font-weight: 600; }
+.stage__full { color: var(--dim); font-size: .88rem; margin: 0 0 .7rem; }
+.stage__partners { margin: 1rem 0 0; font-size: .92rem; color: var(--muted); }
+.stage__partners b { color: var(--fg); font-weight: 600; }
 .stage__sub { color: var(--fg); font-weight: 500; margin: 0 0 .7rem; }
-.stage__full + .stage__sub { color: var(--muted); font-weight: 400; font-size: .95rem; }
 .stage__text { color: var(--muted); margin: 0; max-width: 44ch; }
 .stage__facts { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
 .stage__facts b { color: var(--fg); font-weight: 600; font-size: 1.25rem; display: block; line-height: 1.2; }
@@ -156,7 +155,7 @@ a.btn--line:hover { border-color: var(--gold); }
 }
 @media (max-width: 720px) {
   .split, .stages { grid-template-columns: minmax(0, 1fr); }
-  .stage { min-height: 400px; padding: 1.5rem; }
+  .stage { min-height: 500px; padding: 1.5rem; }
   .btns .btn { flex: 0 0 auto; }
   .block__title { position: static; }
   .cover { height: 56vh; }

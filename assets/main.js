@@ -15,8 +15,7 @@
     "projects.h": "Projekte",
     "astra.events": "Aktuelle Veranstaltungen", "soon": "bald online",
     "nav.projects": "Projekte", "r.astra.cap": "Gründer und Vorsitzender", "author": "Autor",
-    "astra.short": "Eine Forschungsgruppe in Bonn, die den Weltraum als strategisches, politisches und technologisches Feld untersucht.",
-    "astra.sub": "Mit der Studierendengruppe ASTRA Bonn an der Universität Bonn", "f.cassis.s": "Partner, Universität Bonn",
+    "astra.short": "Forschung zum Weltraum als strategischem, politischem und technologischem Feld.", "with": "Mit", "unibonn": "Universität Bonn",
     "f.lect": "Ringvorlesung", "f.lect.s": "jedes Semester", "f.ws.s": "Space Diplomacy, Wargaming", "f.dglr.s": "Jugendgruppe",
     "wiki.sub": "Eine interaktive Enzyklopädie des Weltraums",
     "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
@@ -141,4 +140,6 @@
   if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });
   const por = document.querySelector(".id__portrait canvas");
   if (por && window.Dots && window.RH_DOTS) Dots.mount(por);
+  const orb = document.querySelector(".stage__canvas");
+  if (orb && window.AstraOrbit) AstraOrbit.mount(orb);
 })();

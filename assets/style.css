@@ -95,8 +95,10 @@ a.talk__title:hover { text-decoration: underline; text-decoration-color: var(--g
 .stage__kick { color: var(--gold); font-weight: 500; font-size: .92rem; margin: 0 0 .6rem; }
 .stage__name { font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.025em; line-height: 1.1; margin: 0 0 .7rem; }
 .stage__name a { text-decoration: none; }
-.stage__name--long { font-size: clamp(1.5rem, 2.3vw, 1.85rem); line-height: 1.15; max-width: 22ch; }
+.stage__full { color: var(--fg); font-weight: 500; font-size: 1.05rem; margin: -.2rem 0 .35rem; }
+.stage__full b { color: var(--gold); font-weight: 600; }
 .stage__sub { color: var(--fg); font-weight: 500; margin: 0 0 .7rem; }
+.stage__full + .stage__sub { color: var(--muted); font-weight: 400; font-size: .95rem; }
 .stage__text { color: var(--muted); margin: 0; max-width: 44ch; }
 .stage__facts { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
 .stage__facts b { color: var(--fg); font-weight: 600; font-size: 1.25rem; display: block; line-height: 1.2; }

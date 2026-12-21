@@ -15,7 +15,7 @@
     "projects.h": "Projekte",
     "astra.events": "Aktuelle Veranstaltungen", "soon": "bald online",
     "nav.projects": "Projekte", "r.astra.cap": "Gründer und Vorsitzender", "author": "Autor",
-    "astra.short": "Eine Forschungsgruppe in Bonn aus Studierenden, Young Professionals und Fachleuten, die den Weltraum als strategisches, politisches und technologisches Feld untersucht.",
+    "astra.short": "Eine Forschungsgruppe in Bonn, die den Weltraum als strategisches, politisches und technologisches Feld untersucht.",
     "astra.sub": "Mit der Studierendengruppe ASTRA Bonn an der Universität Bonn", "f.cassis.s": "Partner, Universität Bonn",
     "f.lect": "Ringvorlesung", "f.lect.s": "jedes Semester", "f.ws.s": "Space Diplomacy, Wargaming", "f.dglr.s": "Jugendgruppe",
     "wiki.sub": "Eine interaktive Enzyklopädie des Weltraums",

@@ -126,10 +126,11 @@ window.Earthrise = (function () {
     let drag = null, moved = false, vel = .0008;
     // the cover is a link: stop the browser's own link drag, which would hold the Earth still until the mouse is released
     el.draggable = false; el.addEventListener("dragstart", (e) => e.preventDefault());
-    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; moved = false; if (e.pointerType === "mouse") e.preventDefault(); });
+    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX, sx: e.clientX, sy: e.clientY }; moved = false; if (e.pointerType === "mouse") e.preventDefault(); });
     addEventListener("pointermove", (e) => {
       if (!drag) { if (e.pointerType === "mouse") el.style.cursor = onEarth(e) ? "pointer" : "default"; return; }
-      const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { moved = true; el.style.cursor = "grabbing"; }
+      // a turn, not a click, once the pointer has moved a few pixels from where it was pressed (small steps add up)
+      const dx = e.clientX - drag.x; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) { moved = true; el.style.cursor = "grabbing"; }
       earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX;
     });
     addEventListener("pointerup", () => { drag = null; }); addEventListener("pointercancel", () => { drag = null; });

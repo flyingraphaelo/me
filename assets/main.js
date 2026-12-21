@@ -11,7 +11,7 @@
     "r.dlr.org": "Deutsche Raumfahrtagentur im DLR", "r.dlr": "Raumfahrtstrategie und Industriepolitik",
     "and": "und", "r.astra": "Gründer und Vorsitzender",
     "r.dglr.org": "DGLR-Fachausschuss Verteidigung und Sicherheit", "r.dglr": "Co-Vorsitzender",
-    "news.h": "Aktuelles", "talks.h": "Vorträge und Panels", "exp.h": "Erfahrung", "loading": "Wird geladen.",
+    "news.h": "Aktuelles", "talks.h": "Vorträge, Panels und Workshops", "exp.h": "Erfahrung", "loading": "Wird geladen.",
     "projects.h": "Projekte",
     "astra.p1": "Eine studentische Forschungsgruppe an der Universität Bonn, die den Weltraum als strategisches, politisches und technologisches Feld untersucht, mit Mitgliedern aus Strategie, Politik, Recht, Wirtschaft, Philosophie und MINT.",
     "astra.p2": "Vorträge, Workshops und eine Ringvorlesung zu Weltraumrecht, Weltraumschrott, Erdbeobachtung und Space Diplomacy. Jugendgruppe der Deutschen Gesellschaft für Luft- und Raumfahrt (DGLR), in Zusammenarbeit mit CASSIS und unterstützt von der Otto Wolff Stiftung.",
@@ -34,10 +34,10 @@
     "contact.h": "Kontakt", "contact.p": "Für Vorträge, Kooperationen oder ein Gespräch über Raumfahrt und Politik:",
     "email": "E-Mail", "imprint": "Impressum und Datenschutz", "credit": "Erde bei Nacht und Mond: NASA, gemeinfrei",
     "empty": "Hier kommt bald mehr.", "error": "Die Liste konnte nicht geladen werden. Bitte die Seite neu laden.",
-    "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "today": "heute"
+    "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organisation", "today": "heute"
   };
   const EN = { "empty": "More soon.", "error": "The list could not be loaded. Please reload the page.",
-    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "today": "today" };
+    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organiser", "today": "today" };
   document.querySelectorAll("[data-t]").forEach((e) => { EN[e.dataset.t] ??= e.innerHTML; });
   document.querySelectorAll("[data-t-label]").forEach((e) => { EN[e.dataset.tLabel] ??= e.getAttribute("aria-label"); });
 

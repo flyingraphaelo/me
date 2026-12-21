@@ -46,7 +46,7 @@ a:hover { color: var(--gold-2); }
 
 /* Name, Porträt, Funktionen */
 .id { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: end; margin-top: -140px; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
-.id__portrait { display: block; width: clamp(200px, 21vw, 280px); aspect-ratio: 1; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 10px var(--bg), 0 0 0 11px var(--line); }
+.id__portrait { display: block; width: clamp(210px, 23vw, 310px); aspect-ratio: 1; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 10px var(--bg), 0 0 0 11px var(--line); }
 .kicker { color: var(--gold); font-size: .95rem; font-weight: 500; margin: 0 0 1rem; }
 .id__name { font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -.035em; margin: 0; }
 .id__lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 1.25rem 0 0; }

@@ -1,5 +1,44 @@
 [
   {
+    "date": "2026-12-11",
+    "type": "organiser",
+    "title": {
+      "en": "Space Wargaming Workshop",
+      "de": "Workshop Space Wargaming"
+    },
+    "venue": {
+      "en": "ASTRA Bonn with the German Wargaming Center",
+      "de": "ASTRA Bonn mit dem German Wargaming Center"
+    },
+    "url": "https://www.uni-bonn.de/en/events/workshop-space-wargaming"
+  },
+  {
+    "date": "2026-11-18",
+    "type": "moderation",
+    "title": {
+      "en": "Expert panel on astropolitics and space security strategy",
+      "de": "Fachpanel Astropolitik und Weltraumsicherheitsstrategie"
+    },
+    "venue": {
+      "en": "DGLR annual reception 2026, Berlin",
+      "de": "DGLR-Jahresempfang 2026, Berlin"
+    },
+    "url": "https://jahresempfang.dglr.de"
+  },
+  {
+    "date": "2026-11-14",
+    "type": "organiser",
+    "title": {
+      "en": "Space Diplomacy Workshop: negotiating lunar resources",
+      "de": "Space Diplomacy Workshop: Verhandlungen über Ressourcen auf dem Mond"
+    },
+    "venue": {
+      "en": "ASTRA Bonn, European Astronaut Centre, Cologne",
+      "de": "ASTRA Bonn, Europäisches Astronautenzentrum, Köln"
+    },
+    "url": "https://astra-bonn.space/in-the-spirit-of-vienna-%f0%9f%8c%95-astra-bonn-space-diplomacy-workshop-2026/"
+  },
+  {
     "date": "2026-10-19",
     "type": "talk",
     "title": {
@@ -25,18 +64,6 @@
     "title": "Introduction to Astropolitics",
     "venue": "CASSIS and ASTRA Bonn, University of Bonn",
     "url": "https://www.cassis.uni-bonn.de/en/events/upcoming-events/introduction-to-astropolitics"
-  },
-  {
-    "date": "2026",
-    "type": "moderation",
-    "title": {
-      "en": "Expert panel on astropolitics and space security strategy",
-      "de": "Fachpanel Astropolitik und Weltraumsicherheitsstrategie"
-    },
-    "venue": {
-      "en": "DGLR annual reception 2026",
-      "de": "DGLR-Jahresempfang 2026"
-    }
   },
   {
     "date": "2024-11-22",

@@ -32,7 +32,7 @@ window.Dots = (function () {
   function mount(cv) {
     const S = dots(window.RH_DOTS), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let played = false;
-    const size = () => { const css = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(css * dpr); draw(cv, S, played || still ? 9 : 0); };
+    const size = () => { const css = cv.clientWidth, dpr = Math.min(3, devicePixelRatio || 1); cv.width = cv.height = Math.round(css * dpr); draw(cv, S, played || still ? 9 : 0); };
     new ResizeObserver(size).observe(cv);
     const io = new IntersectionObserver((en) => {
       if (!en[0].isIntersecting || played) return;

@@ -2,17 +2,12 @@
   {
     "from": "2025-10", "to": null,
     "org": { "en": "German Space Agency at DLR", "de": "Deutsche Raumfahrtagentur im DLR" },
-    "role": { "en": "Student assistant, space strategy and industrial policy", "de": "Studentische Hilfskraft, Raumfahrtstrategie und Industriepolitik" }
+    "role": { "en": "Space strategy and industrial policy", "de": "Raumfahrtstrategie und Industriepolitik" }
   },
   {
     "from": "2023-10", "to": "2025-07",
-    "org": { "en": "University of Freiburg, Chair for Political Philosophy", "de": "Universität Freiburg, Lehrstuhl für Politische Philosophie" },
-    "role": { "en": "Teaching assistant and tutor", "de": "Lehrassistent und Tutor" }
-  },
-  {
-    "from": "2024-11", "to": "2025-01",
-    "org": { "en": "Nagoya University, Japan", "de": "Nagoya University, Japan" },
-    "role": { "en": "Teaching assistant", "de": "Lehrassistent" }
+    "org": { "en": "University of Freiburg and Nagoya University", "de": "Universität Freiburg und Nagoya University" },
+    "role": { "en": "Teaching assistant, political philosophy", "de": "Lehrassistent, Politische Philosophie" }
   },
   {
     "from": "2024-06", "to": "2024-09",
@@ -21,17 +16,7 @@
   },
   {
     "from": "2019-09", "to": "2023-04",
-    "org": { "en": "KPMG Germany, Defence and Space, Public Sector Consulting", "de": "KPMG Deutschland, Defence & Space, Public Sector Consulting" },
-    "role": { "en": "Working student, before that intern", "de": "Werkstudent, davor Praktikant" }
-  },
-  {
-    "from": "2017-04", "to": "2019-01",
-    "org": { "en": "TU Braunschweig, Institute for Leadership and Organisational Management", "de": "TU Braunschweig, Institut für Unternehmensführung und Organisation" },
-    "role": { "en": "Research assistant and tutor", "de": "Wissenschaftliche Hilfskraft und Tutor" }
-  },
-  {
-    "from": "2015-08", "to": "2016-07",
-    "org": { "en": "Aviation industry: Friebe Luftfahrt-Bedarf, MTU Maintenance Hannover", "de": "Luftfahrtindustrie: Friebe Luftfahrt-Bedarf, MTU Maintenance Hannover" },
-    "role": { "en": "Aeronautical sales, then internship", "de": "Vertrieb Luftfahrtbedarf, danach Praktikum" }
+    "org": { "en": "KPMG Germany", "de": "KPMG Deutschland" },
+    "role": { "en": "Defence and Space, public sector consulting", "de": "Defence & Space, Public Sector Consulting" }
   }
 ]

@@ -25,8 +25,12 @@ a:hover { color: var(--gold-2); }
 
 /* Kopfzeile */
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff0d; }
-.top__bar { display: flex; align-items: center; gap: 1.75rem; height: 68px; }
-.mark { font-weight: 600; font-size: .95rem; text-decoration: none; margin-right: auto; }
+.top__bar { position: relative; display: flex; align-items: center; gap: 1.75rem; height: 68px; }
+.top__bar > nav { margin-left: auto; }
+/* the name: large at the top left of the cover, it glides into the bar while the page scrolls (main.js sets --nx, --ny, --ns) */
+.mark { position: absolute; left: 0; top: 0; z-index: 21; text-decoration: none; transform-origin: 0 0; transform: translate(var(--nx, 0px), var(--ny, 0px)) scale(var(--ns, 1)); will-change: transform; }
+.mark__name { margin: 0; white-space: nowrap; font-weight: 600; font-size: clamp(2.4rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -.035em; }
+html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size: .95rem; letter-spacing: 0; }
 .menu { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; font-size: .9rem; }
 .menu a { color: var(--muted); text-decoration: none; }
 .menu a:hover { color: var(--fg); }
@@ -50,8 +54,7 @@ a:hover { color: var(--gold-2); }
 /* the canvas reaches beyond the portrait, so the dots fly in from outside without a visible box */
 .id__portrait canvas { position: absolute; inset: -30%; width: 160%; height: 160%; pointer-events: none; filter: drop-shadow(var(--shx, 10px) var(--shy, 14px) 16px rgb(0 0 0 / .55)); }
 .kicker { color: var(--gold); font-size: .95rem; font-weight: 500; margin: 0 0 1rem; }
-.id__name { font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -.035em; margin: 0; }
-.id__lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 1.25rem 0 0; }
+.id__lede { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.35; color: var(--fg); letter-spacing: -.01em; max-width: 26ch; margin: 0; }
 .roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
 .roles li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .roles li > span:first-child { color: var(--fg); }
@@ -159,7 +162,7 @@ a.btn--line:hover { border-color: var(--gold); }
   .btns .btn { flex: 0 0 auto; }
   .block__title { position: static; }
   .cover { height: 56vh; }
-  .cover__cap { left: var(--gutter); right: auto; max-width: 22rem; }
+  .cover__cap { right: auto; left: var(--gutter); top: calc(68px + 4.2rem); max-width: 11rem; }
   .id { grid-template-columns: minmax(0, 1fr); margin-top: -110px; gap: 1.75rem; }
   .id__portrait { width: 240px; margin-bottom: -1rem; }
   .talk, .cv__item { grid-template-columns: minmax(0, 1fr); gap: .3rem; }

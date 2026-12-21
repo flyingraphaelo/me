@@ -20,7 +20,7 @@
     "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
     "f.stories": "Geschichten", "f.chapters": "Kapitel", "f.lang": "Sprachen",
     "about.h": "Profil",
-    "about.p1": "Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Die Fragen hinter den Maschinen haben mich mehr interessiert als die Maschinen selbst, deshalb ging es weiter mit Politikwissenschaft und Philosophie in Freiburg.",
+    "about.p1": "Mein Weg zum Weltraum begann mit dem Fliegen: Ursprünglich wollte ich Pilot werden, und ein Fliegerherz schlägt bis heute in mir. Nach dem Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig merkte ich, dass sich der Weltraum aus mehr als einer Perspektive betrachten lässt. Das führte mich zur Politikwissenschaft und Philosophie nach Freiburg.",
     "about.p2": "Dazwischen lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
     "edu.h": "Ausbildung",
     "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",
@@ -134,6 +134,31 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
   apply();
+
+  // the name: starts large at the top left of the cover and glides into the bar over the first part of the scroll
+  const mark = document.querySelector(".mark"), bar = document.querySelector(".top__bar");
+  if (mark && bar) {
+    document.documentElement.classList.add("js");
+    let geo = null;
+    const measure = () => {
+      const b = bar.getBoundingClientRect(), cs = getComputedStyle(bar), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
+      const w = mark.offsetWidth, h = mark.offsetHeight, small = 15.2;
+      const fs = parseFloat(getComputedStyle(mark.firstElementChild).fontSize);
+      const narrow = innerWidth < 720;
+      geo = { endX: pl, endY: (b.height - small * 1.1) / 2, startX: pl, startY: b.height + (narrow ? 18 : 34), s: small / fs, span: narrow ? 160 : 260 };
+    };
+    const place = () => {
+      if (!geo) measure();
+      let p = Math.min(1, Math.max(0, scrollY / geo.span)); p = p * p * (3 - 2 * p);
+      const x = geo.startX + (geo.endX - geo.startX) * p, y = geo.startY + (geo.endY - geo.startY) * p, k = 1 + (geo.s - 1) * p;
+      mark.style.setProperty("--nx", x.toFixed(1) + "px"); mark.style.setProperty("--ny", y.toFixed(1) + "px"); mark.style.setProperty("--ns", k.toFixed(4));
+    };
+    let ticking = false;
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; place(); }); } }, { passive: true });
+    addEventListener("resize", () => { geo = null; place(); });
+    if (document.fonts) document.fonts.ready.then(() => { geo = null; place(); });
+    place();
+  }
 
   const cover = document.querySelector(".cover");
   if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });

@@ -1,16 +1,16 @@
 [
   {
     "date": "2026-09",
-    "type": "Panel",
-    "title": "Zukunftsfähige Orbits und Nachhaltigkeit",
+    "type": "panel",
+    "title": "Future-proof orbits and sustainability",
     "venue": "Orbital Science-Policy Forum, IQIB",
     "url": "https://astra-bonn.space/astra-visits-the-orbital-science-policy-forum-hosted-by-iqib/"
   },
   {
     "date": "2026-04-16",
-    "type": "Vortrag",
+    "type": "talk",
     "title": "Introduction to Astropolitics",
-    "venue": "CASSIS und ASTRA Bonn, Universität Bonn",
+    "venue": "CASSIS and ASTRA Bonn, University of Bonn",
     "url": "https://www.cassis.uni-bonn.de/en/events/upcoming-events/introduction-to-astropolitics"
   }
 ]

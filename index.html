@@ -1,202 +1,147 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raphael Hujeirat – Astropolitik, Space Security, Philosophie</title>
-  <meta name="description" content="Raphael Hujeirat aus Bonn: Raumfahrt als strategisches, politisches und technologisches Feld. Gründer von ASTRA Bonn.">
+  <title>Raphael Hujeirat – Space policy and security</title>
+  <meta name="description" content="Raphael Hujeirat, Bonn: outer space as a strategic, political and technological domain. Founder and chair of ASTRA Bonn.">
   <meta property="og:title" content="Raphael Hujeirat">
-  <meta property="og:description" content="Raumfahrt als strategisches, politisches und technologisches Feld.">
+  <meta property="og:description" content="Outer space as a strategic, political and technological domain.">
   <meta property="og:type" content="profile">
-  <meta name="theme-color" content="#0E1B2C">
+  <meta name="theme-color" content="#030f22">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
 
   <header class="top">
     <div class="shell top__bar">
-      <a class="mark" href="#" aria-label="Zum Seitenanfang">RH</a>
-      <nav aria-label="Seitennavigation">
+      <a class="mark" href="#" aria-label="Raphael Hujeirat">RH</a>
+      <nav aria-label="Main">
         <ul class="menu">
-          <li><a href="#funktionen">Funktionen</a></li>
-          <li><a href="#aktuelles">Aktuelles</a></li>
-          <li><a href="#beitraege">Vorträge</a></li>
-          <li><a href="#profil">Profil</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="#roles" data-t="nav.roles">Roles</a></li>
+          <li><a href="#news" data-t="nav.news">News</a></li>
+          <li><a href="#talks" data-t="nav.talks">Talks</a></li>
+          <li><a href="#about" data-t="nav.about">About</a></li>
+          <li><a href="#contact" data-t="nav.contact">Contact</a></li>
         </ul>
       </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
     </div>
   </header>
 
   <section class="hero" aria-labelledby="name">
-    <div class="shell hero__grid">
-      <div class="hero__text">
-        <h1 id="name" class="hero__name">Raphael<br>Hujeirat</h1>
-        <p class="hero__claim">
-          Ich beschäftige mich mit dem Weltraum als strategischem, politischem und technologischem Raum:
-          wer dort welche Macht hat, welche Regeln gelten und was das für die Sicherheit auf der Erde bedeutet.
-        </p>
-        <dl class="spec">
-          <div><dt>Fokus</dt><dd>Astropolitik und Space Security</dd></div>
-          <div><dt>Studium</dt><dd>M.A. Strategy &amp; International Security und M.A. Philosophie, Universität Bonn</dd></div>
-          <div><dt>Basis</dt><dd>Bonn</dd></div>
-        </dl>
-      </div>
-
-      <figure class="visual">
-        <img class="visual__photo" src="assets/portrait.jpg" srcset="assets/portrait-640.jpg 640w, assets/portrait.jpg 1000w" sizes="(max-width: 900px) 80vw, 40vw" width="1000" height="1250" alt="Porträt von Raphael Hujeirat">
-        <svg class="orbit" viewBox="0 0 500 625" aria-hidden="true">
-          <defs>
-            <path id="leo-path" d="M 250 470 m -330 0 a 330 64 0 1 0 660 0 a 330 64 0 1 0 -660 0"/>
-          </defs>
-          <g class="orbit__paths">
-            <ellipse class="draw d1" cx="250" cy="470" rx="330" ry="64" transform="rotate(-9 250 470)"/>
-            <ellipse class="draw d2" cx="250" cy="500" rx="300" ry="110" transform="rotate(7 250 500)"/>
-          </g>
-          <g transform="rotate(-9 250 470)">
-            <circle class="sat" r="7">
-              <animateMotion dur="16s" repeatCount="indefinite">
-                <mpath href="#leo-path"/>
-              </animateMotion>
-            </circle>
-          </g>
-        </svg>
-      </figure>
+    <a class="scene" href="https://astro-wiki.com" rel="noopener" aria-label="Earthrise, opens astro-wiki.com" data-t-label="scene.label"></a>
+    <div class="shell hero__text">
+      <h1 id="name" class="hero__name">Raphael<br>Hujeirat</h1>
+      <p class="hero__claim" data-t="claim">I work on outer space as a strategic, political and technological domain: who holds power there, which rules apply, and what that means for security on Earth.</p>
     </div>
+    <figure class="hero__photo">
+      <img src="assets/portrait-640.jpg" srcset="assets/portrait-640.jpg 640w, assets/portrait.jpg 1000w" sizes="230px" width="640" height="800" alt="Raphael Hujeirat">
+    </figure>
+    <p class="hero__cap"><strong>Earthrise</strong> <span data-t="scene.cap">drag to turn, click to open astro-wiki.com</span></p>
   </section>
 
-  <main id="inhalt">
-    <section id="funktionen" class="block">
+  <main id="main">
+    <section id="roles" class="block">
       <div class="shell split">
-        <h2 class="block__title">Funktionen</h2>
-        <div>
-          <ul class="roles">
-            <li class="role">
-              <span class="role__title">Gründer und Vorsitzender</span>
-              <span class="role__org"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a> und ASTRA Network e.V.</span>
-              <span class="role__since todo">seit [Jahr]</span>
-            </li>
-            <li class="role">
-              <span class="role__title">Co-Vorsitzender</span>
-              <span class="role__org">Fachausschuss Verteidigung und Sicherheit, <a href="https://www.dglr.de" rel="noopener">Deutsche Gesellschaft für Luft- und Raumfahrt (DGLR)</a></span>
-              <span class="role__since todo">seit [Jahr]</span>
-            </li>
-            <li class="role">
-              <span class="role__title">Mitglied des Sounding Boards</span>
-              <span class="role__org">Orbital Science-Policy Forum, IQIB</span>
-              <span class="role__since">2026</span>
-            </li>
-          </ul>
-        </div>
+        <h2 class="block__title" data-t="roles.h">Current roles</h2>
+        <ul class="roles">
+          <li>
+            <span class="roles__org"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a> <span data-t="and">and</span> ASTRA Network e.V.</span>
+            <span class="roles__role" data-t="roles.r1">Founder and chair</span>
+            <span class="roles__year todo" data-t="since">since [year]</span>
+          </li>
+          <li>
+            <span class="roles__org" data-t="roles.o2">German Aerospace Society (DGLR), Committee on Defence and Security</span>
+            <span class="roles__role" data-t="roles.r2">Co-chair</span>
+            <span class="roles__year todo" data-t="since">since [year]</span>
+          </li>
+          <li>
+            <span class="roles__org">Orbital Science-Policy Forum, IQIB</span>
+            <span class="roles__role" data-t="roles.r3">Sounding board</span>
+            <span class="roles__year">2026</span>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="aktuelles" class="block block--tint">
+    <section id="news" class="block block--alt">
       <div class="shell split">
-        <h2 class="block__title">Aktuelles</h2>
-        <div>
-          <ul class="news" data-src="data/news.json">
-            <li class="feed__empty">Die Liste wird geladen.</li>
-          </ul>
-        </div>
+        <h2 class="block__title" data-t="news.h">News</h2>
+        <ul class="news" data-src="data/news.json"><li class="feed__empty" data-t="loading">Loading.</li></ul>
       </div>
     </section>
-    <section id="projekte" class="block block--ink">
+
+    <section id="talks" class="block">
       <div class="shell split">
-        <h2 class="block__title">Projekte</h2>
-        <div>
+        <h2 class="block__title" data-t="talks.h">Talks and panels</h2>
+        <ol class="talks" data-src="data/talks.json"><li class="feed__empty" data-t="loading">Loading.</li></ol>
+      </div>
+    </section>
+
+    <section id="projects" class="block block--alt">
+      <div class="shell split">
+        <h2 class="block__title" data-t="projects.h">Projects</h2>
+        <div class="projects">
           <article class="project">
             <h3 class="project__name"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a></h3>
-            <p class="project__lead">
-              Eine studentische Forschungsgruppe an der Universität Bonn, die den Weltraum als strategisches,
-              politisches und technologisches Feld untersucht. Bei uns treffen sich Leute aus Strategie,
-              Politik, Recht, Wirtschaft, Philosophie und MINT.
-            </p>
-            <p>
-              Wir organisieren Vorträge, Workshops und eine Ringvorlesung, zum Beispiel zu Weltraumrecht,
-              Weltraumschrott, Erdbeobachtung und Menschenrechten oder Space Diplomacy.
-              ASTRA ist Jugendgruppe der Deutschen Gesellschaft für Luft- und Raumfahrt (DGLR),
-              arbeitet mit CASSIS zusammen und wird von der Otto Wolff Stiftung unterstützt.
-              Ich habe ASTRA gegründet und leite den Vorstand.
-            </p>
+            <p data-t="astra.p1">A student research group at the University of Bonn that studies outer space as a strategic, political and technological domain. Its members come from strategy, politics, law, economics, philosophy and the sciences.</p>
+            <p data-t="astra.p2">ASTRA runs talks, workshops and a lecture series on topics such as space law, orbital debris, Earth observation and human rights, and space diplomacy. It is a youth group of the German Aerospace Society (DGLR), works with CASSIS and is supported by the Otto Wolff Foundation.</p>
             <p class="project__links">
               <a href="https://astra-bonn.space" rel="noopener">astra-bonn.space</a>
-              <a href="https://astra-bonn.space/events/" rel="noopener">Aktuelle Veranstaltungen</a>
-              <a href="https://www.linkedin.com/company/astra-bonn" rel="noopener">ASTRA auf LinkedIn</a>
+              <a href="https://astra-bonn.space/events/" rel="noopener" data-t="astra.events">Upcoming events</a>
+              <a href="https://www.linkedin.com/company/astra-bonn" rel="noopener">LinkedIn</a>
             </p>
           </article>
-
-          <article class="project project--soon">
-            <h3 class="project__name">Astro-Wiki <span class="status">in Vorbereitung</span></h3>
-            <p class="project__lead todo">[Ein bis zwei Sätze, was Astro-Wiki wird und für wen.]</p>
+          <article class="project">
+            <h3 class="project__name">Astro-Wiki <span class="status" data-t="soon">coming soon</span></h3>
+            <p class="todo" data-t="wiki.p">[One or two sentences on what Astro-Wiki will be and who it is for.]</p>
             <p class="project__links"><span>astro-wiki.com</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="beitraege" class="block">
+    <section id="about" class="block">
       <div class="shell split">
-        <h2 class="block__title">Vorträge, Panels &amp; Texte</h2>
-        <div>
-          <ol class="pubs" data-src="data/publications.json">
-            <li class="feed__empty">Die Liste wird geladen.</li>
-          </ol>
-          <noscript><p>Die Liste braucht JavaScript.</p></noscript>
-        </div>
-      </div>
-    </section>
-
-    <section id="profil" class="block">
-      <div class="shell split">
-        <h2 class="block__title">Profil</h2>
+        <h2 class="block__title" data-t="about.h">About</h2>
         <div class="prose">
-          <p>
-            Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau
-            mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Irgendwann haben mich die Fragen
-            hinter den Maschinen mehr interessiert als die Maschinen selbst. Deshalb habe ich in Freiburg
-            Politikwissenschaft und Philosophie studiert.
-          </p>
-          <p>
-            Heute studiere ich in Bonn Philosophie und, am Center for Advanced Security, Strategic and
-            Integration Studies (CASSIS), Strategy &amp; International Security. Dort verbinde ich beides:
-            das technische Verständnis von Raumfahrt mit der Frage, wie Staaten, Unternehmen und
-            Gesellschaften mit dem Weltraum umgehen.
-          </p>
-          <p class="todo">[Optional: ein Satz zu dem, was dich privat antreibt, z. B. Fliegen, Lesen, Reisen.]</p>
+          <p class="prose__lead" data-t="about.p1">I started out in engineering, studying industrial and mechanical engineering with a focus on aerospace at TU Braunschweig. At some point the questions behind the machines interested me more than the machines themselves, so I went on to study political science and philosophy in Freiburg.</p>
+          <p data-t="about.p2">Today I study philosophy in Bonn, and strategy and international security at the Center for Advanced Security, Strategic and Integration Studies (CASSIS). That is where both sides meet: a technical understanding of spaceflight and the question of how states, companies and societies deal with space.</p>
 
-          <h3 class="sub">Werdegang</h3>
+          <h3 class="sub" data-t="career.h">Path</h3>
           <ol class="path">
-            <li><strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig</li>
-            <li><strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg</li>
-            <li><strong>M.A. Philosophie</strong> und <strong>M.A. Strategy &amp; International Security</strong> (CASSIS), Universität Bonn</li>
-            <li><strong>Gründer und Vorsitzender</strong> von ASTRA Bonn</li>
+            <li data-t="career.4"><strong>Founder and chair</strong> of ASTRA Bonn</li>
+            <li data-t="career.3"><strong>M.A. Philosophy</strong> and <strong>M.A. Strategy and International Security</strong> (CASSIS), University of Bonn</li>
+            <li data-t="career.2"><strong>B.A. Political Science and Philosophy</strong>, University of Freiburg</li>
+            <li data-t="career.1"><strong>Industrial and mechanical engineering</strong> (aerospace), TU Braunschweig</li>
           </ol>
 
-          <h3 class="sub">Mitgliedschaften</h3>
+          <h3 class="sub" data-t="members.h">Memberships</h3>
           <ul class="members">
-            <li><a href="https://www.dglr.de" rel="noopener">Deutsche Gesellschaft für Luft- und Raumfahrt (DGLR)</a></li>
+            <li><a href="https://www.dglr.de" rel="noopener" data-t="members.dglr">German Aerospace Society (DGLR)</a></li>
             <li>SichTRaum Netzwerk</li>
-            <li><a href="https://www.kultur-raumfahrt.de" rel="noopener">Gesellschaft für Kultur und Raumfahrt</a></li>
+            <li><a href="https://www.kultur-raumfahrt.de" rel="noopener" data-t="members.gkr">Society for Culture and Spaceflight</a></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="kontakt" class="block block--contact">
+    <section id="contact" class="block block--alt">
       <div class="shell split">
-        <h2 class="block__title">Kontakt</h2>
+        <h2 class="block__title" data-t="contact.h">Contact</h2>
         <div>
-          <p class="contact__line">
-            Für Vorträge, Kooperationen oder einfach ein Gespräch über Raumfahrt und Politik:
-          </p>
+          <p class="contact__line" data-t="contact.p">For talks, collaborations or a conversation about space and politics:</p>
           <ul class="contact">
             <li><a href="https://www.linkedin.com/in/rhujeirat/" rel="noopener"><span>LinkedIn</span><span class="contact__handle">/in/rhujeirat</span></a></li>
-            <li><a href="mailto:kontakt@example.com"><span>E-Mail</span><span class="contact__handle todo">[Adresse]</span></a></li>
-            <li><a href="https://github.com/flyingraphaelo" rel="noopener"><span>GitHub</span><span class="contact__handle">flyingraphaelo</span></a></li>
+            <li><a href="mailto:kontakt@example.com"><span data-t="email">Email</span><span class="contact__handle todo">[address]</span></a></li>
           </ul>
         </div>
       </div>
@@ -206,10 +151,12 @@
   <footer class="foot">
     <div class="shell foot__row">
       <span>© <span id="year">2026</span> Raphael Hujeirat, Bonn</span>
-      <a href="impressum.html">Impressum und Datenschutz</a>
+      <a href="impressum.html" data-t="imprint">Imprint and privacy</a>
     </div>
   </footer>
 
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/earthrise.js" defer></script>
   <script src="assets/main.js" defer></script>
 </body>
 </html>

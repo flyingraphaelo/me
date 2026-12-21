@@ -124,13 +124,15 @@ window.Earthrise = (function () {
       return Math.hypot(e.clientX - b.left - cx, e.clientY - b.top - cy) < r;
     };
     let drag = null, moved = false, vel = .0008;
-    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; moved = false; });
+    // the cover is a link: stop the browser's own link drag, which would hold the Earth still until the mouse is released
+    el.draggable = false; el.addEventListener("dragstart", (e) => e.preventDefault());
+    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; moved = false; if (e.pointerType === "mouse") e.preventDefault(); });
     addEventListener("pointermove", (e) => {
       if (!drag) { if (e.pointerType === "mouse") el.style.cursor = onEarth(e) ? "pointer" : "default"; return; }
       const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { moved = true; el.style.cursor = "grabbing"; }
       earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX;
     });
-    addEventListener("pointerup", () => { drag = null; });
+    addEventListener("pointerup", () => { drag = null; }); addEventListener("pointercancel", () => { drag = null; });
     el.addEventListener("click", (e) => { if (moved || (e.detail && !onEarth(e))) e.preventDefault(); moved = false; });
 
     // the caption on the Moon's horizon: the horizon circle (where lines from the camera touch the Moon) projected to the screen

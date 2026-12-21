@@ -1,0 +1,144 @@
+// Sprache (EN/DE), Listen aus data/*.json (neueste zuerst), Earthrise und Punkt-Porträt.
+(function () {
+  const DE = {
+    "skip": "Zum Inhalt springen", "nav.label": "Hauptmenü",
+    "nav.news": "Aktuelles", "nav.talks": "Vorträge", "nav.exp": "Erfahrung", "nav.about": "Profil", "nav.contact": "Kontakt",
+    "cover.label": "Earthrise aus dem Astro-Wiki, öffnet astro-wiki.com", "cover.from": "aus dem Astro-Wiki.", "cover.hint": "Ziehen zum Drehen, klicken zum Öffnen.",
+    "portrait.label": "Punkt-Porträt von Raphael Hujeirat",
+    "kicker": "Astropolitik, Weltraumpolitik und Strategie",
+    "lede": "Wer im Weltraum Macht hat, welche Regeln dort gelten und was das für die Sicherheit auf der Erde bedeutet.",
+    "roles.label": "Aktuelle Funktionen",
+    "r.dlr.org": "Deutsche Raumfahrtagentur im DLR", "r.dlr": "Raumfahrtstrategie und Industriepolitik",
+    "and": "und", "r.astra": "Gründer und Vorsitzender",
+    "r.dglr.org": "DGLR-Fachausschuss Verteidigung und Sicherheit", "r.dglr": "Co-Vorsitzender",
+    "news.h": "Aktuelles", "talks.h": "Vorträge, Panels und Workshops", "exp.h": "Erfahrung", "loading": "Wird geladen.",
+    "projects.h": "Projekte",
+    "astra.events": "Aktuelle Veranstaltungen", "soon": "bald online",
+    "nav.projects": "Projekte", "r.astra.cap": "Gründer und Vorsitzender", "author": "Autor",
+    "astra.short": "Forschung zum Weltraum als strategischem, politischem und technologischem Feld.", "with": "Mit", "unibonn": "Universität Bonn",
+    "wiki.sub": "Eine interaktive Enzyklopädie des Weltraums",
+    "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
+    "f.stories": "Geschichten", "f.chapters": "Kapitel", "f.lang": "Sprachen",
+    "about.h": "Profil",
+    "about.p1": "Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Die Fragen hinter den Maschinen haben mich mehr interessiert als die Maschinen selbst, deshalb ging es weiter mit Politikwissenschaft und Philosophie in Freiburg.",
+    "about.p2": "Dazwischen lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
+    "edu.h": "Ausbildung",
+    "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",
+    "edu.3": "<strong>Austauschsemester</strong>, Nagoya University, 2024/25",
+    "edu.2": "<strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg",
+    "edu.1": "<strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig",
+    "more.h": "Außerdem",
+    "more.1": "Stipendium der ESA Academy, ECSECO Summer School 2026",
+    "more.2": "Privatpilotenlizenz (Flugzeuge)",
+    "more.3": "Deutsch, Englisch; etwas Französisch und Arabisch",
+    "members.h": "Mitgliedschaften",
+    "members.dglr": "Deutsche Gesellschaft für Luft- und Raumfahrt (DGLR)", "members.gkr": "Gesellschaft für Kultur und Raumfahrt",
+    "contact.h": "Kontakt", "contact.p": "Für Vorträge, Kooperationen oder ein Gespräch über Raumfahrt und Politik:",
+    "email": "E-Mail", "imprint": "Impressum und Datenschutz", "credit": "Erde bei Nacht und Mond: NASA; Küsten: Natural Earth; beide gemeinfrei",
+    "empty": "Hier kommt bald mehr.", "error": "Die Liste konnte nicht geladen werden. Bitte die Seite neu laden.",
+    "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organisation", "today": "heute"
+  };
+  const EN = { "empty": "More soon.", "error": "The list could not be loaded. Please reload the page.",
+    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organiser", "today": "today" };
+  document.querySelectorAll("[data-t]").forEach((e) => { EN[e.dataset.t] ??= e.innerHTML; });
+  document.querySelectorAll("[data-t-label]").forEach((e) => { EN[e.dataset.tLabel] ??= e.getAttribute("aria-label"); });
+
+  let lang = "en";
+  try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language.startsWith("de") ? "de" : "en"); } catch {}
+  if (lang !== "de") lang = "en";
+  const t = (k) => (lang === "de" ? DE[k] : EN[k]) ?? EN[k] ?? k;
+  const pick = (v) => (v && typeof v === "object" ? v[lang] ?? v.en : v);
+  const lists = [...document.querySelectorAll("[data-src]")].map((el) => ({ el, items: null }));
+
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach((e) => { e.innerHTML = t(e.dataset.t); });
+    document.querySelectorAll("[data-t-label]").forEach((e) => e.setAttribute("aria-label", t(e.dataset.tLabel)));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    lists.forEach(draw);
+  }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch {}
+    apply();
+  }));
+
+  // neueste zuerst: laufende Einträge oben, dann nach Ende bzw. Datum
+  const key = (i) => String(i.date ?? (i.to === null ? "9999" : i.to) ?? "");
+  lists.forEach(async (l) => {
+    try {
+      const res = await fetch(l.el.dataset.src, { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      l.items = (await res.json()).sort((a, b) => key(b).localeCompare(key(a)));
+    } catch { l.items = "error"; }
+    draw(l);
+  });
+
+  function draw(l) {
+    if (!l.items) return;
+    if (l.items === "error") return l.el.replaceChildren(el("li", "feed__empty", t("error")));
+    if (!l.items.length) return l.el.replaceChildren(el("li", "feed__empty", t("empty")));
+    const r = l.el.classList.contains("news") ? news : l.el.classList.contains("cv") ? job : talk;
+    l.el.replaceChildren(...l.items.map(r));
+  }
+
+  function news(n) {
+    const h = el("h3", "news__title");
+    h.append(link(n.url, pick(n.title)));
+    const li = el("li", "news__item");
+    li.append(date(n.date, "news__date"), h, el("p", "news__text", pick(n.text)));
+    return li;
+  }
+
+  function talk(p) {
+    const meta = el("div", "talk__meta");
+    meta.append(date(p.date, "talk__date"), el("span", "talk__type", t("type." + p.type)));
+    const body = el("div");
+    body.append(link(p.url, pick(p.title), "talk__title"), el("span", "talk__venue" + (p.todo ? " todo" : ""), pick(p.venue)));
+    const li = el("li", "talk");
+    li.append(meta, body);
+    return li;
+  }
+
+  function job(j) {
+    const y = (v) => (v ? v.slice(0, 4) : t("today"));
+    const a = y(j.from), b = y(j.to);
+    const li = el("li", "cv__item");
+    const body = el("div");
+    body.append(el("span", "cv__org", pick(j.org)), el("span", "cv__role", pick(j.role)));
+    li.append(el("span", "cv__years", a === b ? a : a + "–" + b), body);
+    return li;
+  }
+
+  function date(value, cls) {
+    const node = el("time", cls);
+    node.dateTime = value;
+    if (String(value).length === 4) { node.textContent = value; return node; }
+    const d = new Date(String(value).length === 7 ? value + "-01" : value);
+    node.textContent = isNaN(d) ? value : new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { month: "long", year: "numeric" }).format(d);
+    return node;
+  }
+
+  function link(url, text, cls) {
+    const a = el(url ? "a" : "span", cls, text);
+    if (url) { a.href = url; a.rel = "noopener"; }
+    return a;
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  apply();
+
+  const cover = document.querySelector(".cover");
+  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });
+  const por = document.querySelector(".id__portrait canvas");
+  if (por && window.Dots && window.RH_DOTS) Dots.mount(por);
+  const orb = document.querySelector(".stage__canvas");
+  if (orb && window.AstraOrbit) AstraOrbit.mount(orb);
+})();

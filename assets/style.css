@@ -50,7 +50,7 @@ html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size:
 .cover__curve text { font: 400 13px/1 var(--sans); fill: var(--muted); }
 .cover__curve .b { fill: var(--fg); font-weight: 600; }
 .cover__curve .i { fill: var(--gold); }
-.cover__curve ~ .cover__cap, .cover:has(.cover__curve) .cover__cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cover:has(.cover__curve) .cover__cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cover__cap b { color: var(--fg); font-weight: 600; }
 .cover__cap i { font-style: normal; color: var(--gold); }
 .cover::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(rgb(3 15 34 / 0), rgb(3 15 34 / .75) 50%, var(--bg) 92%); pointer-events: none; }

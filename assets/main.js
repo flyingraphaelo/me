@@ -25,7 +25,7 @@
     "about.p1": "In Fragen der Raumfahrtpolitik verbinde ich technisches Verständnis, Strategie- und Sicherheitsstudien sowie politische Philosophie.<br>Derzeit studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn. Darüber hinaus arbeite ich als studentischer Mitarbeiter an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
     "about.p2": "Davor habe ich Politikwissenschaft und Philosophie an der Universität Freiburg studiert und drei Jahre in der Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG gearbeitet. Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig.",
     "edu.h": "Ausbildung",
-    "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",
+    "edu.4": "<strong>M.A. Strategy &amp; International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",
     "edu.3": "<strong>Austauschsemester</strong>, Nagoya University, 2024/25",
     "edu.2": "<strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg",
     "edu.1": "<strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig",

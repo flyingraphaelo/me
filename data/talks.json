@@ -16,11 +16,11 @@
     "date": "2026-11-18",
     "type": "moderation",
     "title": {
-      "en": "Expert panel on astropolitics and space security strategy",
+      "en": "Expert Panel on Astropolitics and Space Security Strategy",
       "de": "Fachpanel Astropolitik und Weltraumsicherheitsstrategie"
     },
     "venue": {
-      "en": "DGLR annual reception 2026, Berlin",
+      "en": "DGLR Annual Reception 2026, Berlin",
       "de": "DGLR-Jahresempfang 2026, Berlin"
     },
     "url": "https://jahresempfang.dglr.de"
@@ -29,7 +29,7 @@
     "date": "2026-11-14",
     "type": "organiser",
     "title": {
-      "en": "Space Diplomacy Workshop: negotiating lunar resources",
+      "en": "Space Diplomacy Workshop: Negotiating Lunar Resources",
       "de": "Space Diplomacy Workshop: Verhandlungen über Ressourcen auf dem Mond"
     },
     "venue": {
@@ -46,7 +46,7 @@
     "date": "2026-10-19",
     "type": "talk",
     "title": {
-      "en": "Space governance: our interdisciplinary approach at ASTRA Bonn",
+      "en": "Space Governance: Our Interdisciplinary Approach at ASTRA Bonn",
       "de": "Space Governance: unser interdisziplinärer Ansatz bei ASTRA Bonn"
     },
     "venue": {
@@ -59,7 +59,7 @@
     "date": "2026-10",
     "type": "organiser",
     "title": {
-      "en": "ASTRA Bonn lecture series, winter term",
+      "en": "ASTRA Bonn Lecture Series, Winter Term",
       "de": "Ringvorlesung von ASTRA Bonn im Wintersemester"
     },
     "venue": {
@@ -75,7 +75,7 @@
   {
     "date": "2026-09",
     "type": "panel",
-    "title": "Future-proof orbits and sustainability",
+    "title": "Future-Proof Orbits and Sustainability",
     "venue": "Orbital Science-Policy Forum, IQIB",
     "url": "https://astra-bonn.space/astra-visits-the-orbital-science-policy-forum-hosted-by-iqib/",
     "text": {

@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raphael Hujeirat – Space policy and security</title>
-  <meta name="description" content="Raphael Hujeirat, Bonn: outer space as a strategic, political and technological domain. Founder and chair of ASTRA Bonn.">
+  <title>Raphael Hujeirat – Astropolitics, space policy and strategy</title>
+  <meta name="description" content="Raphael Hujeirat, Bonn: astropolitics, space policy and strategy. German Space Agency at DLR, founder and chair of ASTRA Bonn.">
   <meta property="og:title" content="Raphael Hujeirat">
-  <meta property="og:description" content="Outer space as a strategic, political and technological domain.">
+  <meta property="og:description" content="Astropolitics, space policy and strategy.">
   <meta property="og:type" content="profile">
   <meta name="theme-color" content="#030f22">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -19,12 +18,12 @@
 
   <header class="top">
     <div class="shell top__bar">
-      <a class="mark" href="#" aria-label="Raphael Hujeirat">RH</a>
-      <nav aria-label="Main">
+      <a class="mark" href="#">Raphael Hujeirat</a>
+      <nav aria-label="Main" data-t-label="nav.label">
         <ul class="menu">
-          <li><a href="#roles" data-t="nav.roles">Roles</a></li>
           <li><a href="#news" data-t="nav.news">News</a></li>
           <li><a href="#talks" data-t="nav.talks">Talks</a></li>
+          <li><a href="#experience" data-t="nav.exp">Experience</a></li>
           <li><a href="#about" data-t="nav.about">About</a></li>
           <li><a href="#contact" data-t="nav.contact">Contact</a></li>
         </ul>
@@ -36,43 +35,26 @@
     </div>
   </header>
 
-  <section class="hero" aria-labelledby="name">
-    <a class="scene" href="https://astro-wiki.com" rel="noopener" aria-label="Earthrise, opens astro-wiki.com" data-t-label="scene.label"></a>
-    <div class="shell hero__text">
-      <h1 id="name" class="hero__name">Raphael<br>Hujeirat</h1>
-      <p class="hero__claim" data-t="claim">I work on outer space as a strategic, political and technological domain: who holds power there, which rules apply, and what that means for security on Earth.</p>
+  <a class="cover" href="https://astro-wiki.com" rel="noopener" aria-label="Earthrise from Astro-Wiki, opens astro-wiki.com" data-t-label="cover.label">
+    <span class="cover__cap"><b>Earthrise</b> <span data-t="cover.from">from Astro-Wiki.</span> <i data-t="cover.hint">Drag to turn, click to open.</i></span>
+  </a>
+
+  <section class="id shell" aria-labelledby="name">
+    <canvas class="id__portrait" role="img" aria-label="Dot portrait of Raphael Hujeirat" data-t-label="portrait.label"></canvas>
+    <div class="id__text">
+      <p class="kicker" data-t="kicker">Astropolitics, space policy and strategy</p>
+      <h1 id="name" class="id__name">Raphael Hujeirat</h1>
+      <p class="id__lede" data-t="lede">Who holds power in space, which rules apply, and what that means for security on Earth.</p>
     </div>
-    <figure class="hero__photo">
-      <img src="assets/portrait-640.jpg" srcset="assets/portrait-640.jpg 640w, assets/portrait.jpg 1000w" sizes="230px" width="640" height="800" alt="Raphael Hujeirat">
-    </figure>
-    <p class="hero__cap"><strong>Earthrise</strong> <span data-t="scene.cap">drag to turn, click to open astro-wiki.com</span></p>
+    <ul class="roles" aria-label="Current roles" data-t-label="roles.label">
+      <li><span data-t="r.dlr.org">German Space Agency at DLR</span>, <span data-t="r.dlr">space strategy and industrial policy</span></li>
+      <li><span><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a> <span data-t="and">and</span> ASTRA Network e.V.</span>, <span data-t="r.astra">founder and chair</span></li>
+      <li><span data-t="r.dglr.org">DGLR Committee on Defence and Security</span>, <span data-t="r.dglr">co-chair</span></li>
+    </ul>
   </section>
 
   <main id="main">
-    <section id="roles" class="block">
-      <div class="shell split">
-        <h2 class="block__title" data-t="roles.h">Current roles</h2>
-        <ul class="roles">
-          <li>
-            <span class="roles__org"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a> <span data-t="and">and</span> ASTRA Network e.V.</span>
-            <span class="roles__role" data-t="roles.r1">Founder and chair</span>
-            <span class="roles__year todo" data-t="since">since [year]</span>
-          </li>
-          <li>
-            <span class="roles__org" data-t="roles.o2">German Aerospace Society (DGLR), Committee on Defence and Security</span>
-            <span class="roles__role" data-t="roles.r2">Co-chair</span>
-            <span class="roles__year todo" data-t="since">since [year]</span>
-          </li>
-          <li>
-            <span class="roles__org">Orbital Science-Policy Forum, IQIB</span>
-            <span class="roles__role" data-t="roles.r3">Sounding board</span>
-            <span class="roles__year">2026</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="news" class="block block--alt">
+    <section id="news" class="block">
       <div class="shell split">
         <h2 class="block__title" data-t="news.h">News</h2>
         <ul class="news" data-src="data/news.json"><li class="feed__empty" data-t="loading">Loading.</li></ul>
@@ -86,23 +68,26 @@
       </div>
     </section>
 
-    <section id="projects" class="block block--alt">
+    <section id="experience" class="block">
+      <div class="shell split">
+        <h2 class="block__title" data-t="exp.h">Experience</h2>
+        <ol class="cv" data-src="data/experience.json"><li class="feed__empty" data-t="loading">Loading.</li></ol>
+      </div>
+    </section>
+
+    <section id="projects" class="block">
       <div class="shell split">
         <h2 class="block__title" data-t="projects.h">Projects</h2>
         <div class="projects">
           <article class="project">
             <h3 class="project__name"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a></h3>
-            <p data-t="astra.p1">A student research group at the University of Bonn that studies outer space as a strategic, political and technological domain. Its members come from strategy, politics, law, economics, philosophy and the sciences.</p>
-            <p data-t="astra.p2">ASTRA runs talks, workshops and a lecture series on topics such as space law, orbital debris, Earth observation and human rights, and space diplomacy. It is a youth group of the German Aerospace Society (DGLR), works with CASSIS and is supported by the Otto Wolff Foundation.</p>
-            <p class="project__links">
-              <a href="https://astra-bonn.space" rel="noopener">astra-bonn.space</a>
-              <a href="https://astra-bonn.space/events/" rel="noopener" data-t="astra.events">Upcoming events</a>
-              <a href="https://www.linkedin.com/company/astra-bonn" rel="noopener">LinkedIn</a>
-            </p>
+            <p data-t="astra.p1">A student research group at the University of Bonn that studies outer space as a strategic, political and technological domain, with members from strategy, politics, law, economics, philosophy and the sciences.</p>
+            <p data-t="astra.p2">Talks, workshops and a lecture series on space law, orbital debris, Earth observation and space diplomacy. A youth group of the German Aerospace Society (DGLR), working with CASSIS and supported by the Otto Wolff Foundation.</p>
+            <p class="project__links"><a href="https://astra-bonn.space" rel="noopener">astra-bonn.space</a><a href="https://astra-bonn.space/events/" rel="noopener" data-t="astra.events">Upcoming events</a></p>
           </article>
           <article class="project">
             <h3 class="project__name">Astro-Wiki <span class="status" data-t="soon">coming soon</span></h3>
-            <p class="todo" data-t="wiki.p">[One or two sentences on what Astro-Wiki will be and who it is for.]</p>
+            <p data-t="wiki.p">Interactive stories about space on one continuous 3D world, from the oldest picture of the sky to the politics of orbit. Most of them grew out of my lectures and talks.</p>
             <p class="project__links"><span>astro-wiki.com</span></p>
           </article>
         </div>
@@ -113,16 +98,23 @@
       <div class="shell split">
         <h2 class="block__title" data-t="about.h">About</h2>
         <div class="prose">
-          <p class="prose__lead" data-t="about.p1">I started out in engineering, studying industrial and mechanical engineering with a focus on aerospace at TU Braunschweig. At some point the questions behind the machines interested me more than the machines themselves, so I went on to study political science and philosophy in Freiburg.</p>
-          <p data-t="about.p2">Today I study philosophy in Bonn, and strategy and international security at the Center for Advanced Security, Strategic and Integration Studies (CASSIS). That is where both sides meet: a technical understanding of spaceflight and the question of how states, companies and societies deal with space.</p>
+          <p class="prose__lead" data-t="about.p1">I started out in engineering, with industrial and mechanical engineering and a focus on aerospace at TU Braunschweig. The questions behind the machines interested me more than the machines themselves, so I went on to political science and philosophy in Freiburg.</p>
+          <p data-t="about.p2">In between I spent three years in defence and space consulting for the public sector at KPMG. Today I study strategy and international security at CASSIS and philosophy in Bonn, and work on space strategy and industrial policy at the German Space Agency at DLR.</p>
 
-          <h3 class="sub" data-t="career.h">Path</h3>
+          <h3 class="sub" data-t="edu.h">Education</h3>
           <ol class="path">
-            <li data-t="career.4"><strong>Founder and chair</strong> of ASTRA Bonn</li>
-            <li data-t="career.3"><strong>M.A. Philosophy</strong> and <strong>M.A. Strategy and International Security</strong> (CASSIS), University of Bonn</li>
-            <li data-t="career.2"><strong>B.A. Political Science and Philosophy</strong>, University of Freiburg</li>
-            <li data-t="career.1"><strong>Industrial and mechanical engineering</strong> (aerospace), TU Braunschweig</li>
+            <li data-t="edu.4"><strong>M.A. Strategy and International Security</strong> (CASSIS) and <strong>M.A. Philosophy</strong>, University of Bonn, since 2025</li>
+            <li data-t="edu.3"><strong>Exchange semester</strong>, Nagoya University, 2024/25</li>
+            <li data-t="edu.2"><strong>B.A. Political Science and Philosophy</strong>, University of Freiburg</li>
+            <li data-t="edu.1"><strong>Industrial and mechanical engineering</strong> (aerospace), TU Braunschweig</li>
           </ol>
+
+          <h3 class="sub" data-t="more.h">Also</h3>
+          <ul class="facts">
+            <li data-t="more.1">ESA Academy scholarship, ECSECO Summer School 2026</li>
+            <li data-t="more.2">Private pilot licence (aeroplanes)</li>
+            <li data-t="more.3">German, English; some French and Arabic</li>
+          </ul>
 
           <h3 class="sub" data-t="members.h">Memberships</h3>
           <ul class="members">
@@ -134,7 +126,7 @@
       </div>
     </section>
 
-    <section id="contact" class="block block--alt">
+    <section id="contact" class="block">
       <div class="shell split">
         <h2 class="block__title" data-t="contact.h">Contact</h2>
         <div>
@@ -151,12 +143,15 @@
   <footer class="foot">
     <div class="shell foot__row">
       <span>© <span id="year">2026</span> Raphael Hujeirat, Bonn</span>
+      <span class="foot__credit" data-t="credit">Earth at night and Moon: NASA, public domain</span>
       <a href="impressum.html" data-t="imprint">Imprint and privacy</a>
     </div>
   </footer>
 
   <script src="assets/vendor/three.min.js" defer></script>
   <script src="assets/earthrise.js" defer></script>
+  <script src="assets/portrait-dots.js" defer></script>
+  <script src="assets/dots.js" defer></script>
   <script src="assets/main.js" defer></script>
 </body>
 </html>

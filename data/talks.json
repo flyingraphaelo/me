@@ -12,5 +12,19 @@
     "title": "Introduction to Astropolitics",
     "venue": "CASSIS and ASTRA Bonn, University of Bonn",
     "url": "https://www.cassis.uni-bonn.de/en/events/upcoming-events/introduction-to-astropolitics"
+  },
+  {
+    "date": "2026-01-27",
+    "type": "talk",
+    "title": "Astropolitics: strategic rivalry in space",
+    "venue": { "en": "with Yusrah Tooreea, [venue]", "de": "mit Yusrah Tooreea, [Ort]" },
+    "todo": true
+  },
+  {
+    "date": "2024-11-22",
+    "type": "talk",
+    "title": "Discussing Truth: Philosophy, Theology and Physics. Big Bang and Creatio ex Nihilo",
+    "venue": { "en": "[venue]", "de": "[Ort]" },
+    "todo": true
   }
 ]

@@ -2,16 +2,16 @@
 (function () {
   const DE = {
     "skip": "Zum Inhalt springen", "nav.label": "Hauptmenü",
-    "nav.news": "Aktuelles", "nav.talks": "Vorträge", "nav.exp": "Erfahrung", "nav.about": "Profil", "nav.contact": "Kontakt",
+    "nav.talks": "Vorträge", "nav.open": "Menü öffnen", "nav.close": "Menü schließen", "nav.exp": "Erfahrung", "nav.about": "Profil", "nav.contact": "Kontakt",
     "cover.label": "Earthrise aus dem Astro-Wiki, öffnet astro-wiki.com", "cover.from": "aus dem Astro-Wiki.", "cover.hint": "Ziehen zum Drehen, klicken zum Öffnen.",
     "portrait.label": "Punkt-Porträt von Raphael Hujeirat",
     "kicker": "Astropolitik, Weltraumpolitik und Strategie",
     "lede": "Wer im Weltraum Macht hat, welche Regeln dort gelten und was das für die Sicherheit auf der Erde bedeutet.",
     "roles.label": "Aktuelle Funktionen",
-    "r.dlr.org": "Deutsche Raumfahrtagentur im DLR", "r.dlr": "Raumfahrtstrategie und Industriepolitik",
+    "r.dlr.org": "Deutsche Raumfahrtagentur im DLR", "r.dlr": "studentischer Mitarbeiter, Raumfahrtstrategie und Industriepolitik",
     "and": "und", "r.astra": "Gründer und Vorsitzender",
     "r.dglr.org": "DGLR-Fachausschuss Verteidigung und Sicherheit", "r.dglr": "Co-Vorsitzender",
-    "news.h": "Aktuelles", "talks.h": "Vorträge, Panels und Workshops", "exp.h": "Erfahrung", "loading": "Wird geladen.",
+    "talks.h": "Vorträge und Veranstaltungen", "exp.h": "Erfahrung", "loading": "Wird geladen.",
     "projects.h": "Projekte",
     "astra.events": "Aktuelle Veranstaltungen", "soon": "bald online",
     "nav.projects": "Projekte", "r.astra.cap": "Gründer und Vorsitzender", "author": "Autor",
@@ -19,8 +19,11 @@
     "wiki.short": "Eine interaktive Enzyklopädie des Weltraums für alle: Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
     "f.easy": "Für alle Altersgruppen", "f.easy.s": "mit einem einfach erklärten Modus für Kinder", "f.range": "Von der Kosmologie bis zum Weltraumrecht", "f.range.s": "Philosophie, Astronomie, Politik, Recht, Wirtschaft",
     "about.h": "Profil",
+    "approach.h": "Mein Ansatz",
+    "approach.p1": "Was im Weltraum geschieht, betrifft immer mehr Teile unserer Gesellschaft. Ich bin überzeugt, dass wir es nur interdisziplinär verstehen können und dass erst ein ganzheitliches Verständnis gute Strategie ermöglicht.",
+    "approach.p2": "Der Blick aus dem All verändert die Perspektive: Wir leben gemeinsam auf einem kleinen, fragilen blauen Planeten, dessen Grenzen nur auf Karten erscheinen. Der Weltraum ist das Erbe der gesamten Menschheit und gehört keinem Einzelnen. Das sollte unser Handeln leiten.",
     "about.p1": "In Fragen der Raumfahrtpolitik verbinde ich den Blick des Ingenieurs mit dem der politischen Philosophie. Zunächst habe ich Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig studiert, danach Politikwissenschaft und Philosophie an der Universität Freiburg.",
-    "about.p2": "Zwischen den Studien lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
+    "about.p2": "Zwischen den Studien lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite als studentischer Mitarbeiter an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
     "edu.h": "Ausbildung",
     "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",
     "edu.3": "<strong>Austauschsemester</strong>, Nagoya University, 2024/25",
@@ -38,7 +41,7 @@
     "type.talk": "Vortrag", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organisation", "today": "heute"
   };
   const EN = { "empty": "More soon.", "error": "The list could not be loaded. Please reload the page.",
-    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organiser", "today": "today" };
+    "type.talk": "Talk", "type.panel": "Panel", "type.workshop": "Workshop", "type.moderation": "Moderation", "type.organiser": "Organiser", "today": "today", "nav.close": "Close menu" };
   document.querySelectorAll("[data-t]").forEach((e) => { EN[e.dataset.t] ??= e.innerHTML; });
   document.querySelectorAll("[data-t-label]").forEach((e) => { EN[e.dataset.tLabel] ??= e.getAttribute("aria-label"); });
 
@@ -77,16 +80,8 @@
     if (!l.items) return;
     if (l.items === "error") return l.el.replaceChildren(el("li", "feed__empty", t("error")));
     if (!l.items.length) return l.el.replaceChildren(el("li", "feed__empty", t("empty")));
-    const r = l.el.classList.contains("news") ? news : l.el.classList.contains("cv") ? job : talk;
+    const r = l.el.classList.contains("cv") ? job : talk;
     l.el.replaceChildren(...l.items.map(r));
-  }
-
-  function news(n) {
-    const h = el("h3", "news__title");
-    h.append(link(n.url, pick(n.title)));
-    const li = el("li", "news__item");
-    li.append(date(n.date, "news__date"), h, el("p", "news__text", pick(n.text)));
-    return li;
   }
 
   function talk(p) {
@@ -94,6 +89,7 @@
     meta.append(date(p.date, "talk__date"), el("span", "talk__type", t("type." + p.type)));
     const body = el("div");
     body.append(link(p.url, pick(p.title), "talk__title"), el("span", "talk__venue" + (p.todo ? " todo" : ""), pick(p.venue)));
+    if (p.text) body.append(el("p", "talk__text", pick(p.text)));
     const li = el("li", "talk");
     li.append(meta, body);
     return li;
@@ -158,8 +154,17 @@
     place();
   }
 
+  // the menu on narrow screens: a button opens the list below the bar
+  const mbtn = document.querySelector(".menu__btn"), menu = document.getElementById("menu");
+  if (mbtn && menu) {
+    const set = (open) => { mbtn.setAttribute("aria-expanded", open); document.documentElement.classList.toggle("menu-open", open); mbtn.setAttribute("aria-label", t(open ? "nav.close" : "nav.open")); };
+    mbtn.addEventListener("click", () => set(mbtn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  }
+
   const cover = document.querySelector(".cover");
-  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: .3, ey_narrow: .3, er_narrow: .1, hy_narrow: -.05 });
+  if (cover && window.THREE && window.Earthrise) Earthrise.mount(cover, { ex: .34, ey: .36, er: .13, hy: -.02, ex_narrow: -.2, ey_narrow: .16, er_narrow: .1, hy_narrow: -.05 });
   const por = document.querySelector(".id__portrait canvas");
   if (por && window.Dots && window.RH_DOTS) Dots.mount(por);
   const orb = document.querySelector(".stage__canvas");

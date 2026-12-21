@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raphael Hujeirat – Astropolitics, space policy and strategy</title>
-  <meta name="description" content="Raphael Hujeirat, Bonn: astropolitics, space policy and strategy. German Space Agency at DLR, founder and chair of ASTRA Bonn.">
+  <meta name="description" content="Raphael Hujeirat, Bonn: astropolitics, space policy and strategy. student assistant at the German Space Agency at DLR, founder and chair of ASTRA Bonn.">
   <meta property="og:title" content="Raphael Hujeirat">
   <meta property="og:description" content="Astropolitics, space policy and strategy.">
   <meta property="og:type" content="profile">
@@ -20,9 +20,9 @@
     <div class="shell top__bar">
       <a class="mark" href="#"><h1 id="name" class="mark__name">Raphael Hujeirat</h1></a>
       <nav aria-label="Main" data-t-label="nav.label">
-        <ul class="menu">
+        <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu" data-t-label="nav.open" aria-label="Open menu"><span></span></button>
+        <ul class="menu" id="menu">
           <li><a href="#projects" data-t="nav.projects">Projects</a></li>
-          <li><a href="#news" data-t="nav.news">News</a></li>
           <li><a href="#talks" data-t="nav.talks">Talks</a></li>
           <li><a href="#experience" data-t="nav.exp">Experience</a></li>
           <li><a href="#about" data-t="nav.about">About</a></li>
@@ -47,13 +47,23 @@
       <p class="id__lede" data-t="lede">Who holds power in space, which rules apply, and what that means for security on Earth.</p>
     </div>
     <ul class="roles" aria-label="Current roles" data-t-label="roles.label">
-      <li><span data-t="r.dlr.org">German Space Agency at DLR</span>, <span data-t="r.dlr">space strategy and industrial policy</span></li>
+      <li><span data-t="r.dlr.org">German Space Agency at DLR</span>, <span data-t="r.dlr">student assistant, space strategy and industrial policy</span></li>
       <li><span><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a> <span data-t="and">and</span> ASTRA Network e.V.</span>, <span data-t="r.astra">founder and chair</span></li>
       <li><span data-t="r.dglr.org">DGLR Committee on Defence and Security</span>, <span data-t="r.dglr">co‑chair</span></li>
     </ul>
   </section>
 
   <main id="main">
+    <section id="approach" class="block block--approach">
+      <div class="shell split">
+        <h2 class="block__title" data-t="approach.h">My approach</h2>
+        <div class="approach">
+          <p class="approach__lead" data-t="approach.p1">What happens in space affects more and more parts of our society. I am convinced that we can only understand it across disciplines, and that only a holistic understanding makes good strategy possible.</p>
+          <p data-t="approach.p2">The view from space changes our perspective: we live together on a small, fragile blue planet whose borders appear only on maps. Space is the heritage of all humankind and belongs to no one alone. That should guide what we do.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="projects" class="block block--projects">
       <div class="shell">
         <h2 class="block__title block__title--top" data-t="projects.h">Projects</h2>
@@ -82,16 +92,9 @@
       </div>
     </section>
 
-    <section id="news" class="block">
-      <div class="shell split">
-        <h2 class="block__title" data-t="news.h">News</h2>
-        <ul class="news" data-src="data/news.json"><li class="feed__empty" data-t="loading">Loading.</li></ul>
-      </div>
-    </section>
-
     <section id="talks" class="block">
       <div class="shell split">
-        <h2 class="block__title" data-t="talks.h">Talks, panels and workshops</h2>
+        <h2 class="block__title" data-t="talks.h">Talks and events</h2>
         <ol class="talks" data-src="data/talks.json"><li class="feed__empty" data-t="loading">Loading.</li></ol>
       </div>
     </section>
@@ -108,7 +111,7 @@
         <h2 class="block__title" data-t="about.h">About</h2>
         <div class="prose">
           <p class="prose__lead" data-t="about.p1">I bring an engineer's and a political philosopher's perspective to questions of space policy. I first studied industrial and mechanical engineering with a focus on aerospace at TU Braunschweig, then political science and philosophy at the University of Freiburg.</p>
-          <p data-t="about.p2">Between my studies I spent three years in defence and space consulting for the public sector at KPMG. Today I study strategy and international security at CASSIS and philosophy in Bonn, and work on space strategy and industrial policy at the German Space Agency at DLR.</p>
+          <p data-t="about.p2">Between my studies I spent three years in defence and space consulting for the public sector at KPMG. Today I study strategy and international security at CASSIS and philosophy in Bonn, and work as a student assistant on space strategy and industrial policy at the German Space Agency at DLR.</p>
 
           <h3 class="sub" data-t="edu.h">Education</h3>
           <ol class="path">

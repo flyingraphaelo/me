@@ -36,7 +36,11 @@
       "en": "ASTRA Bonn, European Astronaut Centre, Cologne",
       "de": "ASTRA Bonn, Europäisches Astronautenzentrum, Köln"
     },
-    "url": "https://astra-bonn.space/in-the-spirit-of-vienna-%f0%9f%8c%95-astra-bonn-space-diplomacy-workshop-2026/"
+    "url": "https://astra-bonn.space/in-the-spirit-of-vienna-%f0%9f%8c%95-astra-bonn-space-diplomacy-workshop-2026/",
+    "text": {
+      "en": "With ASTRA Bonn, we brought together students from seven countries for two days of negotiating the use of lunar resources. Day one started at the European Astronaut Centre in Cologne; day two was a simulated session of the UN space committee COPUOS.",
+      "de": "Mit ASTRA Bonn haben wir Studierende aus sieben Ländern zwei Tage lang über die Nutzung von Ressourcen auf dem Mond verhandeln lassen. Los ging es am Europäischen Astronautenzentrum in Köln, am zweiten Tag folgte eine simulierte Sitzung des UN-Weltraumausschusses COPUOS."
+    }
   },
   {
     "date": "2026-10-19",
@@ -52,11 +56,32 @@
     "url": "https://europaeum.org/event/the-europaeum-technology-forum-2026-space-governance-the-fragile-frontier/"
   },
   {
+    "date": "2026-10",
+    "type": "organiser",
+    "title": {
+      "en": "ASTRA Bonn lecture series, winter term",
+      "de": "Ringvorlesung von ASTRA Bonn im Wintersemester"
+    },
+    "venue": {
+      "en": "ASTRA Bonn, University of Bonn",
+      "de": "ASTRA Bonn, Universität Bonn"
+    },
+    "text": {
+      "en": "Guest speakers on space law, science fiction and space policy, space innovation and commercialisation, and space security in Europe.",
+      "de": "Gäste sprechen über Weltraumrecht, Science-Fiction und Weltraumpolitik, kommerzielle Raumfahrt und Space Security in Europa."
+    },
+    "url": "https://astra-bonn.space/events/"
+  },
+  {
     "date": "2026-09",
     "type": "panel",
     "title": "Future-proof orbits and sustainability",
     "venue": "Orbital Science-Policy Forum, IQIB",
-    "url": "https://astra-bonn.space/astra-visits-the-orbital-science-policy-forum-hosted-by-iqib/"
+    "url": "https://astra-bonn.space/astra-visits-the-orbital-science-policy-forum-hosted-by-iqib/",
+    "text": {
+      "en": "At IQIB's forum on orbital resilience I served on the sounding board and spoke on the panel on future-proof orbits and sustainability. ASTRA Bonn and the SichTRaum network also ran a joint careers workshop.",
+      "de": "Beim Forum des IQIB zu orbitaler Resilienz war ich im Sounding Board und habe auf dem Panel zu zukunftsfähigen Orbits und Nachhaltigkeit gesprochen. Dazu gab es einen gemeinsamen Karriere-Workshop von ASTRA Bonn und dem SichTRaum Netzwerk."
+    }
   },
   {
     "date": "2026-04-16",

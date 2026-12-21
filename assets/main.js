@@ -20,7 +20,7 @@
     "wiki.short": "Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",
     "f.stories": "Geschichten", "f.chapters": "Kapitel", "f.lang": "Sprachen",
     "about.h": "Profil",
-    "about.p1": "Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Die Fragen hinter den Maschinen haben mich mehr interessiert als die Maschinen selbst, deshalb ging es weiter mit Politikwissenschaft und Philosophie in Freiburg.",
+    "about.p1": "Mein Weg zum Weltraum begann mit dem Fliegen: Ursprünglich wollte ich Pilot werden, und ein Fliegerherz schlägt bis heute in mir. Nach dem Wirtschaftsingenieurwesen Maschinenbau mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig merkte ich, dass sich der Weltraum aus mehr als einer Perspektive betrachten lässt. Das führte mich zur Politikwissenschaft und Philosophie nach Freiburg.",
     "about.p2": "Dazwischen lagen drei Jahre Beratung für Verteidigung und Raumfahrt im öffentlichen Sektor bei KPMG. Heute studiere ich Strategy and International Security am CASSIS und Philosophie in Bonn und arbeite an Raumfahrtstrategie und Industriepolitik bei der Deutschen Raumfahrtagentur im DLR.",
     "edu.h": "Ausbildung",
     "edu.4": "<strong>M.A. Strategy and International Security</strong> (CASSIS) und <strong>M.A. Philosophie</strong>, Universität Bonn, seit 2025",

@@ -117,7 +117,7 @@ window.Earthrise = (function () {
     }
     function setEarth() { const e = 1 - Math.pow(1 - rise, 3); tilt.position.set(place.x, place.y0 + (place.y - place.y0) * e, -DE); const k = 1 + 1.3 * place.r / DE; air.position.copy(tilt.position).multiplyScalar(k); air.scale.setScalar(place.r * k); }
 
-    // where the Earth is on the screen, to make only the Earth clickable and draggable
+    // where the Earth is on the screen, to make only the Earth draggable
     const onEarth = (e) => {
       const b = el.getBoundingClientRect(), v = tilt.position.clone().project(camera), th = Math.tan(FOV / 2 * Math.PI / 180);
       const cx = (v.x + 1) / 2 * b.width, cy = (1 - v.y) / 2 * b.height, r = place.r / DE / th * b.height / 2 * 1.08;

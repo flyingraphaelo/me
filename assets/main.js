@@ -141,8 +141,7 @@
     document.documentElement.classList.add("js");
     let geo = null;
     const measure = () => {
-      const b = bar.getBoundingClientRect(), cs = getComputedStyle(bar), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
-      const w = mark.offsetWidth, h = mark.offsetHeight, small = 15.2;
+      const b = bar.getBoundingClientRect(), pl = parseFloat(getComputedStyle(bar).paddingLeft), small = 15.2;
       const fs = parseFloat(getComputedStyle(mark.firstElementChild).fontSize);
       const narrow = innerWidth < 720;
       geo = { endX: pl, endY: (b.height - small * 1.1) / 2, startX: pl, startY: b.height + (narrow ? 18 : 34), s: small / fs, span: narrow ? 160 : 260 };

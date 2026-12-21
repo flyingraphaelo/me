@@ -107,7 +107,6 @@ a.talk__title:hover { text-decoration: underline; text-decoration-color: var(--g
 .stage__full { color: var(--dim); font-size: .88rem; margin: 0 0 .7rem; }
 .stage__partners { margin: 1rem 0 0; font-size: .92rem; color: var(--muted); }
 .stage__partners b { color: var(--fg); font-weight: 600; }
-.stage__sub { color: var(--fg); font-weight: 500; margin: 0 0 .7rem; }
 .stage__text { color: var(--muted); margin: 0; max-width: 44ch; }
 .stage__facts { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
 .stage__facts b { color: var(--fg); font-weight: 600; font-size: 1.25rem; display: block; line-height: 1.2; }

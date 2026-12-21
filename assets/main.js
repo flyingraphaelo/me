@@ -6,7 +6,7 @@
 
   // Bewegung abschalten, wenn das System reduzierte Bewegung wünscht.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelector(".orbit svg")?.pauseAnimations();
+    document.querySelector("svg.orbit")?.pauseAnimations();
   }
 
   const month = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" });

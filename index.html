@@ -46,40 +46,23 @@
         </dl>
       </div>
 
-      <figure class="orbit" aria-hidden="true">
-        <svg viewBox="0 0 600 600" role="presentation">
+      <figure class="visual">
+        <img class="visual__photo" src="assets/portrait.jpg" srcset="assets/portrait-640.jpg 640w, assets/portrait.jpg 1000w" sizes="(max-width: 900px) 80vw, 40vw" width="1000" height="1250" alt="Porträt von Raphael Hujeirat">
+        <svg class="orbit" viewBox="0 0 500 625" aria-hidden="true">
           <defs>
-            <radialGradient id="earth" cx="40%" cy="38%" r="70%">
-              <stop offset="0" stop-color="#2B4A73"/>
-              <stop offset="1" stop-color="#0E1B2C"/>
-            </radialGradient>
-            <path id="leo-path" d="M 300 300 m -150 0 a 150 52 0 1 0 300 0 a 150 52 0 1 0 -300 0"/>
+            <path id="leo-path" d="M 250 470 m -330 0 a 330 64 0 1 0 660 0 a 330 64 0 1 0 -660 0"/>
           </defs>
-          <g class="orbit__grid">
-            <circle cx="300" cy="300" r="290"/>
-            <circle cx="300" cy="300" r="210"/>
-            <line x1="300" y1="0" x2="300" y2="600"/>
-            <line x1="0" y1="300" x2="600" y2="300"/>
-          </g>
-          <circle cx="300" cy="300" r="86" fill="url(#earth)"/>
           <g class="orbit__paths">
-            <ellipse class="draw d1" cx="300" cy="300" rx="150" ry="52" transform="rotate(-28 300 300)"/>
-            <ellipse class="draw d2" cx="300" cy="300" rx="196" ry="120" transform="rotate(14 300 300)"/>
-            <circle  class="draw d3" cx="300" cy="300" r="262"/>
+            <ellipse class="draw d1" cx="250" cy="470" rx="330" ry="64" transform="rotate(-9 250 470)"/>
+            <ellipse class="draw d2" cx="250" cy="500" rx="300" ry="110" transform="rotate(7 250 500)"/>
           </g>
-          <g class="orbit__labels">
-            <text x="402" y="196">LEO</text>
-            <text x="498" y="408">MEO</text>
-            <text x="512" y="96">GEO</text>
-          </g>
-          <g transform="rotate(-28 300 300)">
-            <circle class="sat" r="6">
-              <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+          <g transform="rotate(-9 250 470)">
+            <circle class="sat" r="7">
+              <animateMotion dur="16s" repeatCount="indefinite">
                 <mpath href="#leo-path"/>
               </animateMotion>
             </circle>
           </g>
-          <circle class="sat sat--geo" cx="300" cy="38" r="5"/>
         </svg>
       </figure>
     </div>

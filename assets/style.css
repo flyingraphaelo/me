@@ -46,7 +46,9 @@ a:hover { color: var(--gold-2); }
 
 /* Name, Porträt, Funktionen */
 .id { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: end; margin-top: -190px; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
-.id__portrait { display: block; width: clamp(240px, 26vw, 350px); aspect-ratio: 1; margin-bottom: -1.5rem; }
+.id__portrait { position: relative; width: clamp(240px, 26vw, 350px); aspect-ratio: 1; margin-bottom: -1.5rem; }
+/* the canvas reaches beyond the portrait, so the dots fly in from outside without a visible box */
+.id__portrait canvas { position: absolute; inset: -30%; width: 160%; height: 160%; pointer-events: none; filter: drop-shadow(var(--shx, 10px) var(--shy, 14px) 16px rgb(0 0 0 / .55)); }
 .kicker { color: var(--gold); font-size: .95rem; font-weight: 500; margin: 0 0 1rem; }
 .id__name { font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -.035em; margin: 0; }
 .id__lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 1.25rem 0 0; }

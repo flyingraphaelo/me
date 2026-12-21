@@ -2,7 +2,8 @@
    The portrait stays flat; depth comes only from light and shadow: a soft light that follows the pointer (or drifts slowly
    on touch screens) makes the dots under it a little larger and brighter, and the shadow behind the portrait (CSS filter,
    offset by --shx/--shy) falls away from the light. The canvas is larger than the portrait (PAD), so the dots fly in from
-   all around once, fading in, without a visible box. Dots.mount(canvas) */
+   all around once, fading in, without a visible box. Behind the dots lies a solid silhouette in the page colour, so the
+   Moon of the cover does not show through the gaps; it fades in as the dots land. Dots.mount(canvas) */
 window.Dots = (function () {
   const C0 = [47, 85, 150], C1 = [150, 182, 232], C2 = [255, 210, 138], PAD = 1.6;
   const col = (t) => { t = Math.min(1, t); const a = t < .6 ? C0 : C1, b = t < .6 ? C1 : C2, u = t < .6 ? t / .6 : (t - .6) / .4; return `rgb(${[0, 1, 2].map((k) => Math.round(a[k] + (b[k] - a[k]) * u))})`; };
@@ -19,9 +20,20 @@ window.Dots = (function () {
     return { D: out, DX };
   }
 
+  // the silhouette: every cell that has a dot, drawn once per canvas size in the page colour
+  function backing(S, w) {
+    if (S.bw === w) return S.bk;
+    const c = document.createElement("canvas"), g = c.getContext("2d"), R = w / 2 / PAD, r = R * S.DX * .72;
+    c.width = c.height = w; g.fillStyle = "#030f22"; g.beginPath();
+    for (const p of S.D) { const x = w / 2 + p.x * R, y = w / 2 + p.y * R; g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.283); }
+    g.fill(); S.bw = w; S.bk = c; return c;
+  }
+
   function draw(cv, S, t, L) {
     const w = cv.width, R = w / 2 / PAD, g = cv.getContext("2d");
     g.clearRect(0, 0, w, w);
+    const b = Math.max(0, Math.min(1, (t - 1.2) / 1.8));
+    if (b > 0) { g.globalAlpha = b * b * (3 - 2 * b); g.drawImage(backing(S, w), 0, 0); }
     for (const p of S.D) {
       let e = Math.max(0, Math.min(1, (t - p.dl) / 2)); e = 1 - Math.pow(1 - e, 3);
       if (e <= 0) continue;

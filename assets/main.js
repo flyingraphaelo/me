@@ -29,7 +29,7 @@
     "edu.3": "<strong>Austauschsemester</strong>, Nagoya University, 2024/25",
     "edu.2": "<strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg",
     "edu.1": "<strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig",
-    "more.h": "Außerdem",
+    "more.h": "Weiteres",
     "more.1": "Stipendium der ESA Academy, ECSECO Summer School 2026",
     "more.2": "Privatpilotenlizenz (Flugzeuge)",
     "more.3": "Deutsch, Englisch; etwas Französisch und Arabisch",

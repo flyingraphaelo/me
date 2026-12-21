@@ -8,6 +8,7 @@ Statische Seite (reines HTML/CSS, ein bisschen JavaScript), ausgeliefert über G
 | --- | --- |
 | `index.html` | Startseite: Über mich, Projekte, Veröffentlichungen, Kontakt |
 | `impressum.html` | Impressum und Datenschutz |
+| `data/news.json` | Aktuelles: date, title, text, url |
 | `data/publications.json` | Liste der Veröffentlichungen, wird automatisch angezeigt (neueste zuerst) |
 | `assets/style.css` | Gestaltung |
 | `assets/main.js` | Lädt die Veröffentlichungen |

@@ -21,9 +21,10 @@
       <a class="mark" href="#" aria-label="Zum Seitenanfang">RH</a>
       <nav aria-label="Seitennavigation">
         <ul class="menu">
+          <li><a href="#funktionen">Funktionen</a></li>
+          <li><a href="#aktuelles">Aktuelles</a></li>
+          <li><a href="#beitraege">Vorträge</a></li>
           <li><a href="#profil">Profil</a></li>
-          <li><a href="#projekte">Projekte</a></li>
-          <li><a href="#beitraege">Vorträge &amp; Texte</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
@@ -40,8 +41,8 @@
         </p>
         <dl class="spec">
           <div><dt>Fokus</dt><dd>Astropolitik und Space Security</dd></div>
-          <div><dt>Gerade</dt><dd>M.A. Strategy &amp; International Security und M.A. Philosophie, Universität Bonn</dd></div>
-          <div><dt>Gegründet</dt><dd><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a>, studentische Forschungsgruppe zu Weltraumpolitik</dd></div>
+          <div><dt>Studium</dt><dd>M.A. Strategy &amp; International Security und M.A. Philosophie, Universität Bonn</dd></div>
+          <div><dt>Basis</dt><dd>Bonn</dd></div>
         </dl>
       </div>
 
@@ -85,35 +86,41 @@
   </section>
 
   <main id="inhalt">
-    <section id="profil" class="block">
+    <section id="funktionen" class="block">
       <div class="shell split">
-        <h2 class="block__title">Profil</h2>
-        <div class="prose">
-          <p>
-            Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau
-            mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Irgendwann haben mich die Fragen
-            hinter den Maschinen mehr interessiert als die Maschinen selbst. Deshalb habe ich in Freiburg
-            Politikwissenschaft und Philosophie studiert.
-          </p>
-          <p>
-            Heute studiere ich in Bonn Philosophie und, am Center for Advanced Security, Strategic and
-            Integration Studies (CASSIS), Strategy &amp; International Security. Dort verbinde ich beides:
-            das technische Verständnis von Raumfahrt mit der Frage, wie Staaten, Unternehmen und
-            Gesellschaften mit dem Weltraum umgehen.
-          </p>
-          <p class="todo">[Optional: ein Satz zu dem, was dich privat antreibt, z. B. Fliegen, Lesen, Reisen.]</p>
-
-          <h3 class="sub">Werdegang</h3>
-          <ol class="path">
-            <li><strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig</li>
-            <li><strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg</li>
-            <li><strong>M.A. Philosophie</strong> und <strong>M.A. Strategy &amp; International Security</strong> (CASSIS), Universität Bonn</li>
-            <li><strong>Gründer und Vorsitzender</strong> von ASTRA Bonn</li>
-          </ol>
+        <h2 class="block__title">Funktionen</h2>
+        <div>
+          <ul class="roles">
+            <li class="role">
+              <span class="role__title">Gründer und Vorsitzender</span>
+              <span class="role__org"><a href="https://astra-bonn.space" rel="noopener">ASTRA Bonn</a> und ASTRA Network e.V.</span>
+              <span class="role__since todo">seit [Jahr]</span>
+            </li>
+            <li class="role">
+              <span class="role__title">Co-Vorsitzender</span>
+              <span class="role__org">Fachausschuss Verteidigung und Sicherheit, <a href="https://www.dglr.de" rel="noopener">Deutsche Gesellschaft für Luft- und Raumfahrt (DGLR)</a></span>
+              <span class="role__since todo">seit [Jahr]</span>
+            </li>
+            <li class="role">
+              <span class="role__title">Mitglied des Sounding Boards</span>
+              <span class="role__org">Orbital Science-Policy Forum, IQIB</span>
+              <span class="role__since">2026</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
+    <section id="aktuelles" class="block block--tint">
+      <div class="shell split">
+        <h2 class="block__title">Aktuelles</h2>
+        <div>
+          <ul class="news" data-src="data/news.json">
+            <li class="feed__empty">Die Liste wird geladen.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <section id="projekte" class="block block--ink">
       <div class="shell split">
         <h2 class="block__title">Projekte</h2>
@@ -150,12 +157,48 @@
 
     <section id="beitraege" class="block">
       <div class="shell split">
-        <h2 class="block__title">Vorträge &amp; Texte</h2>
+        <h2 class="block__title">Vorträge, Panels &amp; Texte</h2>
         <div>
-          <ol id="publications" class="pubs" reversed>
-            <li class="pubs__empty">Die Liste wird geladen.</li>
+          <ol class="pubs" data-src="data/publications.json">
+            <li class="feed__empty">Die Liste wird geladen.</li>
           </ol>
           <noscript><p>Die Liste braucht JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil" class="block">
+      <div class="shell split">
+        <h2 class="block__title">Profil</h2>
+        <div class="prose">
+          <p>
+            Ich komme aus der Technik: Angefangen habe ich mit Wirtschaftsingenieurwesen Maschinenbau
+            mit Schwerpunkt Luft- und Raumfahrt an der TU Braunschweig. Irgendwann haben mich die Fragen
+            hinter den Maschinen mehr interessiert als die Maschinen selbst. Deshalb habe ich in Freiburg
+            Politikwissenschaft und Philosophie studiert.
+          </p>
+          <p>
+            Heute studiere ich in Bonn Philosophie und, am Center for Advanced Security, Strategic and
+            Integration Studies (CASSIS), Strategy &amp; International Security. Dort verbinde ich beides:
+            das technische Verständnis von Raumfahrt mit der Frage, wie Staaten, Unternehmen und
+            Gesellschaften mit dem Weltraum umgehen.
+          </p>
+          <p class="todo">[Optional: ein Satz zu dem, was dich privat antreibt, z. B. Fliegen, Lesen, Reisen.]</p>
+
+          <h3 class="sub">Werdegang</h3>
+          <ol class="path">
+            <li><strong>Wirtschaftsingenieurwesen Maschinenbau</strong> (Luft- und Raumfahrt), TU Braunschweig</li>
+            <li><strong>B.A. Politikwissenschaft und Philosophie</strong>, Universität Freiburg</li>
+            <li><strong>M.A. Philosophie</strong> und <strong>M.A. Strategy &amp; International Security</strong> (CASSIS), Universität Bonn</li>
+            <li><strong>Gründer und Vorsitzender</strong> von ASTRA Bonn</li>
+          </ol>
+
+          <h3 class="sub">Mitgliedschaften</h3>
+          <ul class="members">
+            <li><a href="https://www.dglr.de" rel="noopener">Deutsche Gesellschaft für Luft- und Raumfahrt (DGLR)</a></li>
+            <li>SichTRaum Netzwerk</li>
+            <li><a href="https://www.kultur-raumfahrt.de" rel="noopener">Gesellschaft für Kultur und Raumfahrt</a></li>
+          </ul>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@
    Moon of the cover does not show through the gaps; it fades in as the dots land. Dots.mount(canvas) */
 window.Dots = (function () {
   const C0 = [47, 85, 150], C1 = [150, 182, 232], C2 = [255, 210, 138], PAD = 1.6;
-  const col = (t) => { t = Math.min(1, t); const a = t < .68 ? C0 : C1, b = t < .68 ? C1 : C2, u = t < .68 ? t / .68 : (t - .68) / .32; return `rgb(${[0, 1, 2].map((k) => Math.round(a[k] + (b[k] - a[k]) * u))})`; };
+  const col = (t) => { t = Math.min(1, t); const a = t < .64 ? C0 : C1, b = t < .64 ? C1 : C2, u = t < .64 ? t / .64 : (t - .64) / .36; return `rgb(${[0, 1, 2].map((k) => Math.round(a[k] + (b[k] - a[k]) * u))})`; };
   const LV = 24, PAL = Array.from({ length: LV }, (_, l) => col(l / 15)); // levels above 15 are the lit ones
 
   function dots(P) {
@@ -38,7 +38,7 @@ window.Dots = (function () {
       let e = Math.max(0, Math.min(1, (t - p.dl) / 2)); e = 1 - Math.pow(1 - e, 3);
       if (e <= 0) continue;
       // the light: a wide soft spot, stronger on bright dots, so it reads as a raised surface
-      const q = Math.exp(-((p.x - L[0]) ** 2 + (p.y - L[1]) ** 2) / .7), lit = p.l * (.8 + .26 * q) + q * 3 * (.3 + .7 * p.l / 15);
+      const q = Math.exp(-((p.x - L[0]) ** 2 + (p.y - L[1]) ** 2) / .7), lit = p.l * (.8 + .29 * q) + q * 3.5 * (.3 + .7 * p.l / 15);
       g.globalAlpha = e; g.fillStyle = PAL[Math.min(LV - 1, Math.round(lit))];
       g.beginPath();
       g.arc(w / 2 + (p.sx + (p.x - p.sx) * e) * R, w / 2 + (p.sy + (p.y - p.sy) * e) * R, R * S.DX * .5 * (.28 + .72 * Math.min(1.15, lit / 15)), 0, 6.283);

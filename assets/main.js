@@ -136,7 +136,7 @@
   apply();
 
   // the name: starts large at the top left of the cover and glides into the bar over the first part of the scroll
-  const mark = document.querySelector(".mark"), bar = document.querySelector(".top__bar");
+  const mark = document.querySelector(".mark"), bar = document.querySelector(".top__bar"), top = document.querySelector(".top");
   if (mark && bar) {
     document.documentElement.classList.add("js");
     let geo = null;
@@ -150,7 +150,7 @@
       if (!geo) measure();
       let p = Math.min(1, Math.max(0, scrollY / geo.span)); p = p * p * (3 - 2 * p);
       const x = geo.startX + (geo.endX - geo.startX) * p, y = geo.startY + (geo.endY - geo.startY) * p, k = 1 + (geo.s - 1) * p;
-      mark.style.setProperty("--nx", x.toFixed(1) + "px"); mark.style.setProperty("--ny", y.toFixed(1) + "px"); mark.style.setProperty("--ns", k.toFixed(4));
+      top.style.setProperty("--tb", p.toFixed(3)); mark.style.setProperty("--nx", x.toFixed(1) + "px"); mark.style.setProperty("--ny", y.toFixed(1) + "px"); mark.style.setProperty("--ns", k.toFixed(4));
     };
     let ticking = false;
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; place(); }); } }, { passive: true });

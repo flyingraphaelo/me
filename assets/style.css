@@ -24,7 +24,9 @@ a:hover { color: var(--gold-2); }
 .skip:focus { left: 1rem; }
 
 /* Kopfzeile */
-.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff0d; }
+/* at the top the bar is invisible over the starry sky; its background and line fade in as the page scrolls (main.js sets --tb) */
+.top { position: sticky; top: 0; z-index: 20; }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--tb, 1); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff0d; }
 .top__bar { position: relative; display: flex; align-items: center; gap: 1.75rem; height: 68px; }
 .top__bar > nav { margin-left: auto; }
 /* the name: large at the top left of the cover, it glides into the bar while the page scrolls (main.js sets --nx, --ny, --ns) */

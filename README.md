@@ -31,4 +31,4 @@ python3 -m http.server 8000
 
 ## Publish
 
-GitHub Pages: Settings → Pages → "Deploy from a branch" → `main` / `/ (root)`.
+GitHub Pages: Settings → Pages → "Deploy from a branch" → `main` / `/ (root)`. Custom domain: raphaelhujeirat.com (file `CNAME`).

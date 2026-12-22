@@ -16,7 +16,7 @@ Static site (HTML, CSS, a little JavaScript), served via GitHub Pages. English b
 | `assets/wiki-earth.jpg` | The Earth from the Astro-Wiki library, background of the Astro-Wiki project card |
 | `assets/dots.js`, `assets/portrait-dots.js` | Dot portrait in the Astro-Wiki style, flat; a soft light follows the pointer and the shadow falls away from it. The canvas is larger than the portrait so the dots fly in from all around. `portrait-dots.js` holds the dots made from the photo |
 | `assets/vendor/three.min.js` | three.js 0.149, self-hosted |
-| `assets/fonts/` | Inter, self-hosted (no Google Fonts) |
+| `assets/fonts/` | Inter and Caveat (the handwritten hint at the Earth), self-hosted (no Google Fonts) |
 
 Lists are sorted newest first automatically (ongoing experience on top). `date` can be `2027-03` or `2027-03-14`.
 Placeholders are in `[…]` and show up orange and italic.

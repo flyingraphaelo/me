@@ -114,6 +114,15 @@ window.Earthrise = (function () {
       tilt.scale.setScalar(place.r);
       setEarth();
       horizon();
+      placeSpin();
+    }
+    // the handwritten "give it a spin": its arrow ends just outside the Earth's upper right, where the Earth comes to rest
+    const spin = el.querySelector(".cover__spin"); let spun = false;
+    function placeSpin() {
+      if (!spin) return;
+      const w = el.clientWidth, h = el.clientHeight, v = new THREE.Vector3(place.x, place.y, -DE).project(camera), th = Math.tan(FOV / 2 * Math.PI / 180);
+      const r = place.r / DE / th * h / 2;
+      spin.style.left = ((v.x + 1) / 2 * w + r * .97 - 6).toFixed(0) + "px"; spin.style.top = ((1 - v.y) / 2 * h - r * .56 - 36).toFixed(0) + "px";
     }
     function setEarth() { const e = 1 - Math.pow(1 - rise, 3); tilt.position.set(place.x, place.y0 + (place.y - place.y0) * e, -DE); const k = 1 + 1.3 * place.r / DE; air.position.copy(tilt.position).multiplyScalar(k); air.scale.setScalar(place.r * k); }
 
@@ -125,7 +134,7 @@ window.Earthrise = (function () {
     };
     let drag = null, vel = .0008;
     // the Earth can only be turned (a small surprise for those who try); the link is in the caption
-    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; el.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); });
+    el.addEventListener("pointerdown", (e) => { if (!onEarth(e)) return; drag = { x: e.clientX }; spun = true; spin?.classList.remove("on"); el.style.cursor = "grabbing"; if (e.pointerType === "mouse") e.preventDefault(); });
     addEventListener("pointermove", (e) => {
       if (!drag) { if (e.pointerType === "mouse") el.style.cursor = onEarth(e) ? "grab" : ""; return; }
       const dx = e.clientX - drag.x; earth.rotation.y += dx * .006; vel = dx * .0006; drag.x = e.clientX;
@@ -189,6 +198,7 @@ window.Earthrise = (function () {
           if (rise < 1 && t0 !== null) { rise = Math.min(1, (now - t0) / 1000 / (opts.riseTime ?? 3.5)); setEarth(); }
           if (!drag) { vel += (.0008 - vel) * .03; earth.rotation.y += vel; }
         }
+        if (spin && !spun && (still || rise === 1)) spin.classList.add("on");
         renderer.render(scene, camera);
       }
       last = now;

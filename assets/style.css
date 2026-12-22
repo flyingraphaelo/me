@@ -69,7 +69,7 @@ html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size:
 /* Name, Porträt, Funktionen */
 .id { position: relative; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; align-items: end; margin-top: -190px; padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
 .id__portrait { position: relative; width: clamp(240px, 26vw, 350px); aspect-ratio: 1; margin-bottom: -1.5rem; }
-/* the canvas reaches beyond the portrait, so the dots fly in from outside without a visible box */
+/* the canvas reaches beyond the portrait, so the shadow and the lit dots are never cut off */
 .id__portrait canvas { position: absolute; inset: -30%; width: 160%; height: 160%; pointer-events: none; filter: drop-shadow(var(--shx, 10px) var(--shy, 14px) 16px rgb(0 0 0 / .55)); }
 .kicker { color: var(--gold); font-size: .95rem; font-weight: 500; margin: 0 0 1rem; }
 .id__lede { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.35; color: var(--fg); letter-spacing: -.01em; max-width: 26ch; margin: 0; }

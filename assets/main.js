@@ -3,7 +3,7 @@
   const DE = {
     "skip": "Zum Inhalt springen", "nav.label": "Hauptmenü",
     "nav.talks": "Vorträge", "nav.open": "Menü öffnen", "nav.close": "Menü schließen", "nav.exp": "Erfahrung", "nav.about": "Profil", "nav.contact": "Kontakt",
-    "cover.spin": "dreh mal", "cover.from": "aus dem <a href=\"https://astro-wiki.com\" rel=\"noopener\">Astro-Wiki</a>",
+    "cover.from": "aus dem <a href=\"https://astro-wiki.com\" rel=\"noopener\">Astro-Wiki</a>",
     "portrait.label": "Punkt-Porträt von Raphael Hujeirat",
     "kicker": "Astropolitik, Weltraumpolitik und Strategie",
     "lede": "Wer im Weltraum Macht hat, welche Regeln dort gelten und was das für die Sicherheit auf der Erde bedeutet.",

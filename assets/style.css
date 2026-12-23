@@ -1,4 +1,3 @@
-@font-face { font-family: "Caveat"; src: url("fonts/caveat.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Farben von ASTRA Bonn */
@@ -46,12 +45,6 @@ html:not(.js) .mark { position: static; } html:not(.js) .mark__name { font-size:
 /* Titelbild: Earthrise */
 .cover { position: relative; display: block; height: min(72vh, 700px); min-height: 420px; margin-top: -68px; touch-action: pan-y; color: var(--muted); }
 .cover canvas { display: block; position: absolute; inset: 0; }
-/* "give it a spin": handwritten hint beside the Earth; appears once the Earth has risen, gone after the first turn */
-.cover__spin { position: absolute; z-index: 2; width: 64px; height: 44px; pointer-events: none; color: var(--gold); font: 500 1.6rem/1 "Caveat", cursive; opacity: 0; transition: opacity .4s; }
-.cover__spin svg { display: block; width: 64px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.cover__spin path { stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset .7s ease .5s; }
-.cover__spin > span { position: absolute; left: 66px; top: -6px; white-space: nowrap; transform: rotate(-5deg); }
-.cover__spin.on { opacity: 1; transition: opacity .6s .2s; } .cover__spin.on path { stroke-dashoffset: 0; }
 .cover__cap { position: absolute; z-index: 2; right: var(--gutter); top: calc(68px + 1.25rem); font-size: .8rem; pointer-events: none; }
 /* earthrise.js draws the caption along the Moon's horizon and hides the plain one (kept for screen readers) */
 .cover__curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
@@ -191,7 +184,6 @@ a.btn--line:hover { border-color: var(--gold); }
   .cover { height: 56vh; }
   .cover__cap { right: auto; left: var(--gutter); top: calc(68px + 4.2rem); max-width: 11rem; }
   .cover__curve text { font-size: 11px; }
-  .cover__spin { font-size: 1.3rem; }
   .id { grid-template-columns: minmax(0, 1fr); margin-top: -110px; gap: 1.75rem; }
   .id__portrait { width: 240px; margin-bottom: -1rem; }
   .talk, .cv__item { grid-template-columns: minmax(0, 1fr); gap: .3rem; }

@@ -13,7 +13,7 @@
     "r.dglr.org": "DGLR-Fachausschuss Verteidigung und Sicherheit", "r.dglr": "Co-Vorsitzender",
     "talks.h": "Vorträge und Veranstaltungen", "exp.h": "Erfahrung", "loading": "Wird geladen.",
     "projects.h": "Projekte",
-    "astra.events": "Aktuelle Veranstaltungen", "soon": "bald online",
+    "astra.events": "Aktuelle Veranstaltungen",
     "nav.projects": "Projekte", "r.astra.cap": "Gründer und Vorsitzender", "author": "Autor",
     "astra.short": "Forschung zum Weltraum als strategischem, politischem und technologischem Feld.", "with": "Mit", "unibonn": "Universität Bonn",
     "wiki.short": "Eine interaktive Enzyklopädie des Weltraums für alle: Geschichten in einer durchgehenden 3D-Welt, vom ältesten Bild des Himmels bis zur Politik im Orbit.",

@@ -128,7 +128,6 @@ a.talk__title:hover { text-decoration: underline; text-decoration-color: var(--g
 .btn--gold:hover { background: var(--gold-2); color: var(--bg); }
 .btn--line { border: 1px solid #2a4170; color: var(--fg); }
 a.btn--line:hover { border-color: var(--gold); }
-.status { display: inline-block; vertical-align: middle; font-size: .72rem; font-weight: 600; color: var(--bg); background: var(--gold); padding: .3rem .55rem; border-radius: 99px; margin-left: .5rem; letter-spacing: 0; }
 
 /* Profil */
 .prose p { margin: 0 0 1.1em; max-width: 64ch; color: var(--muted); }
